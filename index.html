@@ -1,0 +1,656 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#fff0f5">
+<title>Happy Birthday Thu Hoài</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;500;600;700&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --pink: #f5a8c5;
+  --deep: #a74e79;
+  --purple: #c5a6e8;
+  --cream: #fff8f5;
+  --text: #76566b;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Quicksand', sans-serif;
+  color: var(--text);
+  background: var(--cream);
+  overflow-x: hidden;
+}
+
+button { font-family: inherit; cursor: pointer; }
+
+.hero {
+  min-height: 100vh;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  overflow: hidden;
+  padding: 40px 20px;
+  background:
+    radial-gradient(ellipse at 15% 20%, #ffe1ef 0, transparent 40%),
+    radial-gradient(ellipse at 85% 75%, #e9dcff 0, transparent 42%),
+    linear-gradient(145deg, #fff8f4, #ffeaf3 55%, #f3eaff);
+}
+
+.hero-content {
+  position: relative;
+  z-index: 3;
+  max-width: 850px;
+}
+
+.eyebrow {
+  text-transform: uppercase;
+  letter-spacing: 5px;
+  font-size: 12px;
+  font-weight: 700;
+  color: #bd7297;
+  margin-bottom: 24px;
+}
+
+.hero h1 {
+  font-family: 'Dancing Script', cursive;
+  font-size: clamp(65px, 11vw, 120px);
+  line-height: 1.1;
+  color: #b45f8b;
+  text-shadow: 0 5px 25px #e9a9c966;
+}
+
+.hero h2 {
+  font-size: clamp(20px, 4vw, 32px);
+  font-weight: 500;
+  letter-spacing: 3px;
+  margin-top: 12px;
+  color: #97719f;
+}
+
+.hero p {
+  max-width: 520px;
+  margin: 25px auto 32px;
+  font-size: 16px;
+  line-height: 1.9;
+}
+
+.main-btn {
+  border: 0;
+  border-radius: 50px;
+  padding: 15px 35px;
+  background: linear-gradient(110deg, #e99cbb, #b997dc);
+  color: white;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  box-shadow: 0 8px 25px #d69cbe66;
+  transition: .3s;
+}
+
+.main-btn:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 30px #d69cbe99;
+}
+
+.hero-flower {
+  position: absolute;
+  font-size: clamp(55px, 9vw, 100px);
+  opacity: .7;
+  animation: float 5s ease-in-out infinite;
+  filter: drop-shadow(0 5px 15px #e4a5c555);
+}
+
+.f1 { top: 9%; left: 8%; }
+.f2 { top: 17%; right: 9%; animation-delay: -2s; }
+.f3 { bottom: 10%; left: 12%; animation-delay: -3s; }
+.f4 { bottom: 12%; right: 10%; animation-delay: -1s; }
+
+@keyframes float {
+  0%,100% { transform: translateY(0) rotate(-8deg); }
+  50% { transform: translateY(-22px) rotate(9deg); }
+}
+
+.petal {
+  position: fixed;
+  top: -30px;
+  z-index: 10;
+  pointer-events: none;
+  animation: fall linear forwards;
+  opacity: .8;
+}
+
+@keyframes fall {
+  to {
+    transform: translateY(110vh) rotate(720deg);
+    opacity: 0;
+  }
+}
+
+section { padding: 90px 22px; }
+
+.section-inner {
+  max-width: 1050px;
+  margin: auto;
+}
+
+.section-heading {
+  text-align: center;
+  margin-bottom: 48px;
+}
+
+.section-heading small {
+  color: #c184a5;
+  letter-spacing: 4px;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.section-heading h2 {
+  font-family: 'Dancing Script', cursive;
+  font-size: clamp(42px, 7vw, 65px);
+  color: #b45f8b;
+  margin-top: 10px;
+}
+
+.section-heading p {
+  font-size: 14px;
+  line-height: 1.8;
+  margin-top: 12px;
+}
+
+.message-section {
+  background: linear-gradient(180deg, #fff8f5, #fff0f6);
+}
+
+.message-card {
+  max-width: 780px;
+  margin: auto;
+  padding: 48px clamp(22px, 6vw, 65px);
+  border: 1px solid #f4d9e6;
+  border-radius: 28px;
+  background: #ffffffb8;
+  box-shadow: 0 15px 50px #dca9c522;
+  text-align: center;
+  position: relative;
+}
+
+.message-card .flower {
+  font-size: 45px;
+  margin-bottom: 22px;
+}
+
+.message-card p {
+  font-size: 15px;
+  line-height: 2.15;
+  margin-bottom: 18px;
+}
+
+.signature {
+  font-family: 'Dancing Script', cursive;
+  font-size: 32px;
+  color: #b45f8b;
+  margin-top: 25px;
+}
+
+.wishes-section {
+  background: #fffaf7;
+}
+
+.wish-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+}
+
+.wish {
+  background: white;
+  border: 1px solid #f5e2eb;
+  border-radius: 23px;
+  padding: 30px 23px;
+  text-align: center;
+  box-shadow: 0 10px 30px #d9abc21a;
+  transition: .3s;
+}
+
+.wish:hover { transform: translateY(-8px); }
+
+.wish .symbol {
+  font-size: 40px;
+  margin-bottom: 17px;
+}
+
+.wish h3 {
+  color: #b45f8b;
+  font-size: 17px;
+  margin-bottom: 12px;
+}
+
+.wish p {
+  font-size: 13px;
+  line-height: 1.9;
+}
+
+.gallery-section {
+  background: linear-gradient(160deg, #f9efff, #fff1f5);
+}
+
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.photo {
+  position: relative;
+  height: 300px;
+  border-radius: 24px;
+  overflow: hidden;
+  box-shadow: 0 12px 30px #aa7c9d30;
+  background: #f7dce9;
+}
+
+.photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform .6s;
+}
+
+.photo:hover img { transform: scale(1.08); }
+
+.photo span {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 35px 15px 18px;
+  color: white;
+  text-align: center;
+  font-weight: 700;
+  font-size: 14px;
+  background: linear-gradient(transparent, #6e3e5c99);
+}
+
+.secret-section {
+  text-align: center;
+  background: #fffaf7;
+}
+
+.envelope {
+  width: 170px;
+  height: 125px;
+  border: none;
+  background: linear-gradient(135deg, #edb1cb, #c6a5e9);
+  border-radius: 12px;
+  color: white;
+  font-size: 52px;
+  margin: 15px auto 25px;
+  display: block;
+  box-shadow: 0 10px 30px #d29fbd55;
+  transition: .3s;
+}
+
+.envelope:hover { transform: scale(1.08) rotate(-3deg); }
+
+.secret-message {
+  display: none;
+  max-width: 650px;
+  margin: 25px auto 0;
+  padding: 30px;
+  background: white;
+  border: 1px solid #f3d8e7;
+  border-radius: 22px;
+  line-height: 2;
+  animation: appear .7s ease;
+}
+
+.secret-message.show { display: block; }
+
+@keyframes appear {
+  from { opacity: 0; transform: translateY(15px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.final-section {
+  min-height: 65vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  background:
+    radial-gradient(ellipse at center, #fff0f8, transparent 70%),
+    linear-gradient(135deg, #f8e8f5, #fff5ef);
+}
+
+.final-section h2 {
+  font-family: 'Dancing Script', cursive;
+  font-size: clamp(55px, 10vw, 90px);
+  color: #b45f8b;
+}
+
+.final-section p {
+  font-size: 15px;
+  line-height: 2;
+  margin-top: 20px;
+}
+
+footer {
+  padding: 25px;
+  text-align: center;
+  font-size: 12px;
+  color: #ad829a;
+  background: #fff4f7;
+}
+
+#musicBtn {
+  position: fixed;
+  z-index: 20;
+  bottom: 22px;
+  right: 22px;
+  border: none;
+  border-radius: 50px;
+  padding: 13px 18px;
+  background: white;
+  color: #b45f8b;
+  box-shadow: 0 5px 20px #ad719b44;
+  font-weight: 700;
+}
+
+@media(max-width: 700px) {
+  .wish-grid { grid-template-columns: 1fr; }
+  .gallery { grid-template-columns: 1fr 1fr; gap: 12px; }
+  .photo { height: 210px; }
+  section { padding: 65px 18px; }
+  .hero p { font-size: 14px; }
+  .f1 { left: 2%; }
+  .f2 { right: 2%; }
+}
+@media(max-width: 390px) {
+  .gallery { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+
+<body>
+
+<header class="hero">
+  <div class="hero-flower f1">🌸</div>
+  <div class="hero-flower f2">🌷</div>
+  <div class="hero-flower f3">🌼</div>
+  <div class="hero-flower f4">🌺</div>
+
+  <div class="hero-content">
+    <div class="eyebrow">A special day for someone special</div>
+    <h1>Happy Birthday</h1>
+    <h2>THU HOÀI</h2>
+    <p>
+      Hôm nay là một ngày thật đặc biệt,
+      bởi thế giới đã trở nên xinh đẹp hơn
+      kể từ ngày một cô gái tuyệt vời xuất hiện.
+    </p>
+    <button class="main-btn" onclick="document.getElementById('message').scrollIntoView()">
+      KHÁM PHÁ MÓN QUÀ NHỎ
+    </button>
+  </div>
+</header>
+
+<section class="message-section" id="message">
+  <div class="section-inner">
+    <div class="section-heading">
+      <small>A LITTLE LETTER FOR YOU</small>
+      <h2>Gửi Thu Hoài thân mến</h2>
+      <p>Một chút yêu thương được gói ghém trong ngày đặc biệt này.</p>
+    </div>
+
+    <div class="message-card">
+      <div class="flower">💐</div>
+      <p>
+        Chúc mừng sinh nhật Thu Hoài!
+      </p>
+      <p>
+        Mong rằng tuổi mới sẽ dịu dàng với cậu như những cánh hoa
+        đón nắng ban mai. Chúc cậu luôn giữ được nụ cười rạng rỡ,
+        trái tim ấm áp và niềm tin vào những điều tốt đẹp.
+      </p>
+      <p>
+        Hy vọng mọi dự định mà cậu ấp ủ đều sẽ dần trở thành hiện thực.
+        Những ngày buồn sẽ chóng qua, những ngày vui sẽ ở lại thật lâu,
+        và trên hành trình phía trước luôn có những người chân thành
+        yêu thương, trân trọng cậu.
+      </p>
+      <p>
+        Hãy cứ xinh đẹp theo cách riêng của mình, cứ tự tin,
+        cứ tỏa sáng và đừng bao giờ quên rằng cậu xứng đáng
+        với tất cả những điều tuyệt vời nhất.
+      </p>
+      <div class="signature">With lots of love ♡</div>
+    </div>
+  </div>
+</section>
+
+<section class="wishes-section">
+  <div class="section-inner">
+    <div class="section-heading">
+      <small>MY WISHES FOR YOU</small>
+      <h2>Tuổi mới, ngàn điều hạnh phúc</h2>
+      <p>Ba điều ước nhỏ dành tặng cô gái đặc biệt.</p>
+    </div>
+
+    <div class="wish-grid">
+      <div class="wish">
+        <div class="symbol">🌷</div>
+        <h3>Luôn hạnh phúc</h3>
+        <p>
+          Mong cậu luôn có thật nhiều lý do để mỉm cười,
+          bình yên trong tâm hồn và hạnh phúc từ những
+          điều giản dị nhất.
+        </p>
+      </div>
+
+      <div class="wish">
+        <div class="symbol">✨</div>
+        <h3>Luôn tỏa sáng</h3>
+        <p>
+          Chúc mọi ước mơ đều có cơ hội nở hoa,
+          mọi nỗ lực đều được đền đáp và cậu luôn
+          tự hào về chính mình.
+        </p>
+      </div>
+
+      <div class="wish">
+        <div class="symbol">🦋</div>
+        <h3>Luôn được yêu thương</h3>
+        <p>
+          Mong bên cạnh cậu luôn có những người
+          chân thành, những tình cảm ấm áp
+          và những kỷ niệm thật đẹp.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="gallery-section">
+  <div class="section-inner">
+    <div class="section-heading">
+      <small>A LITTLE FLOWER GARDEN</small>
+      <h2>Khu vườn dành riêng cho cậu</h2>
+      <p>Mỗi bông hoa là một lời chúc, mỗi khoảnh khắc là một niềm vui.</p>
+    </div>
+
+    <div class="gallery">
+      <div class="photo">
+        <img src="https://images.unsplash.com/photo-1490750967868-88aa4486c946?w=700" alt="Bó hoa pastel">
+        <span>Mong cậu luôn rực rỡ</span>
+      </div>
+      <div class="photo">
+        <img src="https://images.unsplash.com/photo-1523438885200-e635ba2c371e?w=700" alt="Hoa hồng">
+        <span>Mong tình yêu luôn ở bên</span>
+      </div>
+      <div class="photo">
+        <img src="https://images.unsplash.com/photo-1526047932273-341f2a7631f9?w=700" alt="Hoa tươi">
+        <span>Mong những điều tốt đẹp</span>
+      </div>
+      <div class="photo">
+        <img src="https://images.unsplash.com/photo-1513151233558-d860c5398176?w=700" alt="Trang trí sinh nhật">
+        <span>Mong mỗi ngày đều đáng nhớ</span>
+      </div>
+      <div class="photo">
+        <img src="https://images.unsplash.com/photo-1530103862676-de8c9debad1d?w=700" alt="Bóng bay sinh nhật">
+        <span>Mong ước mơ thành hiện thực</span>
+      </div>
+      <div class="photo">
+        <img src="https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?w=700" alt="Bánh sinh nhật">
+        <span>Một ngày sinh nhật thật ngọt ngào</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="secret-section">
+  <div class="section-inner">
+    <div class="section-heading">
+      <small>A SECRET MESSAGE</small>
+      <h2>Cậu có một món quà bí mật!</h2>
+      <p>Nhấn vào chiếc hộp nhỏ để mở món quà cuối cùng nhé.</p>
+    </div>
+
+    <button class="envelope" onclick="openSecret()">✉</button>
+
+    <div class="secret-message" id="secret">
+      <h3 style="color:#b45f8b; margin-bottom:15px;">
+        Dear Thu Hoài,
+      </h3>
+      <p>
+        Có thể món quà này không quá lớn lao,
+        nhưng từng dòng chữ đều chứa đựng những lời chúc chân thành nhất.
+        Mong rằng khi nhìn lại ngày hôm nay, cậu sẽ nhớ rằng
+        mình luôn là một người đặc biệt và xứng đáng được yêu thương.
+      </p>
+      <p style="margin-top:15px;">
+        Chúc cậu một tuổi mới thật xinh đẹp,
+        thật nhiều niềm vui và luôn gặp được những điều tử tế.
+      </p>
+      <p style="font-family:'Dancing Script';font-size:28px;color:#b45f8b;margin-top:15px;">
+        Happy Birthday, Thu Hoài!
+      </p>
+    </div>
+  </div>
+</section>
+
+<section class="final-section">
+  <div>
+    <div style="font-size:55px;margin-bottom:20px;">🌸 ✨ 🌷</div>
+    <h2>Shine like a flower</h2>
+    <p>
+      Chúc Thu Hoài một hành trình tuổi mới<br>
+      đầy ắp yêu thương, tiếng cười và những điều kỳ diệu.
+    </p>
+    <p style="color:#b45f8b;font-weight:700;margin-top:28px;">
+      HAPPY BIRTHDAY TO YOU ♡
+    </p>
+  </div>
+</section>
+
+<footer>
+  Made with love, especially for Thu Hoài ♡
+</footer>
+
+<button id="musicBtn" onclick="toggleMusic()">♫ Bật nhạc</button>
+
+<script>
+function openSecret() {
+  const box = document.getElementById('secret');
+  box.classList.toggle('show');
+  if (box.classList.contains('show')) {
+    box.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
+}
+
+// Hiệu ứng cánh hoa rơi
+const petals = ['🌸', '🌷', '✿', '❀', '✨'];
+
+function createPetal() {
+  const petal = document.createElement('div');
+  petal.className = 'petal';
+  petal.textContent = petals[Math.floor(Math.random() * petals.length)];
+  petal.style.left = Math.random() * 100 + 'vw';
+  petal.style.fontSize = (12 + Math.random() * 17) + 'px';
+  petal.style.animationDuration = (6 + Math.random() * 7) + 's';
+  document.body.appendChild(petal);
+  setTimeout(() => petal.remove(), 14000);
+}
+
+setInterval(createPetal, 650);
+
+// Nhạc nền tự tạo bằng Web Audio API
+let audioContext;
+let musicTimer;
+let musicPlaying = false;
+let noteIndex = 0;
+
+const melody = [
+  523.25, 659.25, 783.99, 659.25,
+  587.33, 698.46, 880, 698.46,
+  523.25, 659.25, 783.99, 1046.5,
+  880, 783.99, 659.25, 587.33
+];
+
+function playNote(freq) {
+  if (!audioContext) return;
+  const osc = audioContext.createOscillator();
+  const gain = audioContext.createGain();
+
+  osc.type = 'sine';
+  osc.frequency.value = freq;
+  gain.gain.setValueAtTime(0.0001, audioContext.currentTime);
+  gain.gain.exponentialRampToValueAtTime(0.07, audioContext.currentTime + 0.08);
+  gain.gain.exponentialRampToValueAtTime(0.0001, audioContext.currentTime + 0.65);
+
+  osc.connect(gain);
+  gain.connect(audioContext.destination);
+
+  osc.start();
+  osc.stop(audioContext.currentTime + 0.7);
+}
+
+async function toggleMusic() {
+  const button = document.getElementById('musicBtn');
+
+  if (!audioContext) {
+    audioContext = new (window.AudioContext || window.webkitAudioContext)();
+  }
+
+  if (audioContext.state === 'suspended') {
+    await audioContext.resume();
+  }
+
+  musicPlaying = !musicPlaying;
+
+  if (musicPlaying) {
+    button.textContent = '♫ Tắt nhạc';
+    playNote(melody[noteIndex++ % melody.length]);
+    musicTimer = setInterval(() => {
+      playNote(melody[noteIndex++ % melody.length]);
+    }, 650);
+  } else {
+    button.textContent = '♫ Bật nhạc';
+    clearInterval(musicTimer);
+  }
+}
+</script>
+
+</body>
+</html>
