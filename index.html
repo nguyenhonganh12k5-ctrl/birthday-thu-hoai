@@ -1,656 +1,245 @@
-
-<!DOCTYPE html>
+<!doctype html>
 <html lang="vi">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#fff0f5">
-<title>Happy Birthday Thu Hoài</title>
-
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;500;600;700&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
-
-<style>
-:root {
-  --pink: #f5a8c5;
-  --deep: #a74e79;
-  --purple: #c5a6e8;
-  --cream: #fff8f5;
-  --text: #76566b;
-}
-
-* { box-sizing: border-box; margin: 0; padding: 0; }
-
-html { scroll-behavior: smooth; }
-
-body {
-  font-family: 'Quicksand', sans-serif;
-  color: var(--text);
-  background: var(--cream);
-  overflow-x: hidden;
-}
-
-button { font-family: inherit; cursor: pointer; }
-
-.hero {
-  min-height: 100vh;
-  position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-  overflow: hidden;
-  padding: 40px 20px;
-  background:
-    radial-gradient(ellipse at 15% 20%, #ffe1ef 0, transparent 40%),
-    radial-gradient(ellipse at 85% 75%, #e9dcff 0, transparent 42%),
-    linear-gradient(145deg, #fff8f4, #ffeaf3 55%, #f3eaff);
-}
-
-.hero-content {
-  position: relative;
-  z-index: 3;
-  max-width: 850px;
-}
-
-.eyebrow {
-  text-transform: uppercase;
-  letter-spacing: 5px;
-  font-size: 12px;
-  font-weight: 700;
-  color: #bd7297;
-  margin-bottom: 24px;
-}
-
-.hero h1 {
-  font-family: 'Dancing Script', cursive;
-  font-size: clamp(65px, 11vw, 120px);
-  line-height: 1.1;
-  color: #b45f8b;
-  text-shadow: 0 5px 25px #e9a9c966;
-}
-
-.hero h2 {
-  font-size: clamp(20px, 4vw, 32px);
-  font-weight: 500;
-  letter-spacing: 3px;
-  margin-top: 12px;
-  color: #97719f;
-}
-
-.hero p {
-  max-width: 520px;
-  margin: 25px auto 32px;
-  font-size: 16px;
-  line-height: 1.9;
-}
-
-.main-btn {
-  border: 0;
-  border-radius: 50px;
-  padding: 15px 35px;
-  background: linear-gradient(110deg, #e99cbb, #b997dc);
-  color: white;
-  font-size: 14px;
-  font-weight: 700;
-  letter-spacing: 1px;
-  box-shadow: 0 8px 25px #d69cbe66;
-  transition: .3s;
-}
-
-.main-btn:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 12px 30px #d69cbe99;
-}
-
-.hero-flower {
-  position: absolute;
-  font-size: clamp(55px, 9vw, 100px);
-  opacity: .7;
-  animation: float 5s ease-in-out infinite;
-  filter: drop-shadow(0 5px 15px #e4a5c555);
-}
-
-.f1 { top: 9%; left: 8%; }
-.f2 { top: 17%; right: 9%; animation-delay: -2s; }
-.f3 { bottom: 10%; left: 12%; animation-delay: -3s; }
-.f4 { bottom: 12%; right: 10%; animation-delay: -1s; }
-
-@keyframes float {
-  0%,100% { transform: translateY(0) rotate(-8deg); }
-  50% { transform: translateY(-22px) rotate(9deg); }
-}
-
-.petal {
-  position: fixed;
-  top: -30px;
-  z-index: 10;
-  pointer-events: none;
-  animation: fall linear forwards;
-  opacity: .8;
-}
-
-@keyframes fall {
-  to {
-    transform: translateY(110vh) rotate(720deg);
-    opacity: 0;
-  }
-}
-
-section { padding: 90px 22px; }
-
-.section-inner {
-  max-width: 1050px;
-  margin: auto;
-}
-
-.section-heading {
-  text-align: center;
-  margin-bottom: 48px;
-}
-
-.section-heading small {
-  color: #c184a5;
-  letter-spacing: 4px;
-  font-size: 11px;
-  font-weight: 700;
-}
-
-.section-heading h2 {
-  font-family: 'Dancing Script', cursive;
-  font-size: clamp(42px, 7vw, 65px);
-  color: #b45f8b;
-  margin-top: 10px;
-}
-
-.section-heading p {
-  font-size: 14px;
-  line-height: 1.8;
-  margin-top: 12px;
-}
-
-.message-section {
-  background: linear-gradient(180deg, #fff8f5, #fff0f6);
-}
-
-.message-card {
-  max-width: 780px;
-  margin: auto;
-  padding: 48px clamp(22px, 6vw, 65px);
-  border: 1px solid #f4d9e6;
-  border-radius: 28px;
-  background: #ffffffb8;
-  box-shadow: 0 15px 50px #dca9c522;
-  text-align: center;
-  position: relative;
-}
-
-.message-card .flower {
-  font-size: 45px;
-  margin-bottom: 22px;
-}
-
-.message-card p {
-  font-size: 15px;
-  line-height: 2.15;
-  margin-bottom: 18px;
-}
-
-.signature {
-  font-family: 'Dancing Script', cursive;
-  font-size: 32px;
-  color: #b45f8b;
-  margin-top: 25px;
-}
-
-.wishes-section {
-  background: #fffaf7;
-}
-
-.wish-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 22px;
-}
-
-.wish {
-  background: white;
-  border: 1px solid #f5e2eb;
-  border-radius: 23px;
-  padding: 30px 23px;
-  text-align: center;
-  box-shadow: 0 10px 30px #d9abc21a;
-  transition: .3s;
-}
-
-.wish:hover { transform: translateY(-8px); }
-
-.wish .symbol {
-  font-size: 40px;
-  margin-bottom: 17px;
-}
-
-.wish h3 {
-  color: #b45f8b;
-  font-size: 17px;
-  margin-bottom: 12px;
-}
-
-.wish p {
-  font-size: 13px;
-  line-height: 1.9;
-}
-
-.gallery-section {
-  background: linear-gradient(160deg, #f9efff, #fff1f5);
-}
-
-.gallery {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 20px;
-}
-
-.photo {
-  position: relative;
-  height: 300px;
-  border-radius: 24px;
-  overflow: hidden;
-  box-shadow: 0 12px 30px #aa7c9d30;
-  background: #f7dce9;
-}
-
-.photo img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transition: transform .6s;
-}
-
-.photo:hover img { transform: scale(1.08); }
-
-.photo span {
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  right: 0;
-  padding: 35px 15px 18px;
-  color: white;
-  text-align: center;
-  font-weight: 700;
-  font-size: 14px;
-  background: linear-gradient(transparent, #6e3e5c99);
-}
-
-.secret-section {
-  text-align: center;
-  background: #fffaf7;
-}
-
-.envelope {
-  width: 170px;
-  height: 125px;
-  border: none;
-  background: linear-gradient(135deg, #edb1cb, #c6a5e9);
-  border-radius: 12px;
-  color: white;
-  font-size: 52px;
-  margin: 15px auto 25px;
-  display: block;
-  box-shadow: 0 10px 30px #d29fbd55;
-  transition: .3s;
-}
-
-.envelope:hover { transform: scale(1.08) rotate(-3deg); }
-
-.secret-message {
-  display: none;
-  max-width: 650px;
-  margin: 25px auto 0;
-  padding: 30px;
-  background: white;
-  border: 1px solid #f3d8e7;
-  border-radius: 22px;
-  line-height: 2;
-  animation: appear .7s ease;
-}
-
-.secret-message.show { display: block; }
-
-@keyframes appear {
-  from { opacity: 0; transform: translateY(15px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-
-.final-section {
-  min-height: 65vh;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-  background:
-    radial-gradient(ellipse at center, #fff0f8, transparent 70%),
-    linear-gradient(135deg, #f8e8f5, #fff5ef);
-}
-
-.final-section h2 {
-  font-family: 'Dancing Script', cursive;
-  font-size: clamp(55px, 10vw, 90px);
-  color: #b45f8b;
-}
-
-.final-section p {
-  font-size: 15px;
-  line-height: 2;
-  margin-top: 20px;
-}
-
-footer {
-  padding: 25px;
-  text-align: center;
-  font-size: 12px;
-  color: #ad829a;
-  background: #fff4f7;
-}
-
-#musicBtn {
-  position: fixed;
-  z-index: 20;
-  bottom: 22px;
-  right: 22px;
-  border: none;
-  border-radius: 50px;
-  padding: 13px 18px;
-  background: white;
-  color: #b45f8b;
-  box-shadow: 0 5px 20px #ad719b44;
-  font-weight: 700;
-}
-
-@media(max-width: 700px) {
-  .wish-grid { grid-template-columns: 1fr; }
-  .gallery { grid-template-columns: 1fr 1fr; gap: 12px; }
-  .photo { height: 210px; }
-  section { padding: 65px 18px; }
-  .hero p { font-size: 14px; }
-  .f1 { left: 2%; }
-  .f2 { right: 2%; }
-}
-@media(max-width: 390px) {
-  .gallery { grid-template-columns: 1fr; }
-}
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#142d29">
+  <meta name="description" content="Một khu vườn nhỏ được tạo riêng để gửi lời chúc sinh nhật đến Thu Hoài.">
+  <title>Thu Hoài · A little birthday garden</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
+  <style>
+    :root{--night:#102823;--forest:#173b32;--moss:#55765b;--cream:#fff8e9;--gold:#e9c77c;--pink:#f2c8c2;--ink:#263d34;--muted:#718278}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--night);color:var(--cream);font-family:"DM Sans",sans-serif;overflow-x:hidden}
+    button,a{font:inherit}button{cursor:pointer}.serif{font-family:"Playfair Display",serif}
+    .grain{position:fixed;inset:0;pointer-events:none;opacity:.08;z-index:5;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.3'/%3E%3C/svg%3E")}
+    .topbar{position:absolute;top:0;left:0;width:100%;z-index:8;display:flex;justify-content:space-between;align-items:center;padding:24px clamp(20px,6vw,84px);font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:#d8e4d4}
+    .brand{display:flex;align-items:center;gap:10px}.brand-mark{width:25px;height:25px;border:1px solid #d8c18b;border-radius:50%;display:grid;place-items:center;color:var(--gold);font-size:13px}
+    .sound{border:1px solid #ffffff50;background:#ffffff0c;color:#fff8e9;padding:10px 15px;border-radius:99px;font-size:12px;backdrop-filter:blur(8px)}
+    .hero{min-height:100svh;position:relative;display:grid;place-items:center;text-align:center;padding:110px 22px 80px;overflow:hidden;background:radial-gradient(ellipse at 50% 68%,#345d48 0%,#1c4036 35%,#102823 76%)}
+    .hero:before,.hero:after{content:"";position:absolute;border:1px solid #d5c18a22;border-radius:50%;width:min(85vw,900px);aspect-ratio:1;top:52%;left:50%;transform:translate(-50%,-50%);box-shadow:0 0 0 35px #d5c18a08,0 0 0 85px #d5c18a06}
+    .hero:after{width:min(65vw,680px);box-shadow:0 0 0 24px #d5c18a08}
+    .moon{position:absolute;top:14%;right:16%;width:76px;height:76px;border-radius:50%;background:#f4e4b9;box-shadow:0 0 55px #f4e4b966}
+    .moon:after{content:"";position:absolute;top:-8px;left:19px;width:75px;height:75px;border-radius:50%;background:#173b32}
+    .hero-content{position:relative;z-index:2;max-width:850px}
+    .eyebrow{font-size:11px;letter-spacing:.32em;text-transform:uppercase;color:#e5d4a7;margin-bottom:25px}
+    h1{font:600 clamp(56px,10vw,118px)/.98 "Playfair Display",serif;letter-spacing:-.045em;margin:0;color:#fff7e8}
+    h1 em{color:#e9c77c;font-weight:500}
+    .hero-sub{max-width:510px;margin:28px auto 0;color:#d2e0d4;font-size:15px;line-height:1.9}
+    .open-garden{margin-top:38px;padding:15px 25px;border:1px solid #e9c77c;background:#e9c77c;color:#173b32;border-radius:99px;font-weight:700;letter-spacing:.04em;box-shadow:0 10px 40px #0003;transition:.25s}
+    .open-garden:hover{transform:translateY(-3px);box-shadow:0 15px 45px #0005}
+    .scroll-note{position:absolute;bottom:28px;left:50%;transform:translateX(-50%);font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:#b7c9b8}
+    .firefly{position:absolute;width:5px;height:5px;border-radius:50%;background:#ffe9a6;box-shadow:0 0 14px 4px #ffe9a688;animation:float 5s ease-in-out infinite}
+    @keyframes float{0%,100%{transform:translate(0,0);opacity:.3}50%{transform:translate(18px,-28px);opacity:1}}
+    .section{padding:110px clamp(20px,7vw,100px);position:relative}
+    .section-head{text-align:center;max-width:700px;margin:0 auto 54px}
+    .kicker{color:var(--gold);text-transform:uppercase;letter-spacing:.25em;font-size:10px;margin-bottom:15px}
+    h2{font:500 clamp(36px,5vw,62px)/1.08 "Playfair Display",serif;margin:0 0 18px}
+    .section-head p{color:#c4d2c5;line-height:1.8;margin:0;font-size:14px}
+    .garden{background:linear-gradient(180deg,#102823,#1b4035 55%,#1b4035);overflow:hidden}
+    .garden-stage{max-width:1050px;margin:auto;min-height:360px;border:1px solid #e9c77c44;border-radius:28px;background:radial-gradient(ellipse at 50% 100%,#55765b88,transparent 58%),#ffffff08;position:relative;display:grid;place-items:center;padding:45px 25px}
+    .garden-stage:before{content:"";position:absolute;bottom:0;left:0;width:100%;height:80px;background:linear-gradient(transparent,#0c241e88);border-radius:0 0 28px 28px}
+    .garden-instruction{position:absolute;top:25px;left:0;width:100%;text-align:center;color:#c6d7c7;font-size:12px}
+    .garden-buttons{display:flex;justify-content:center;align-items:center;gap:clamp(16px,5vw,55px);flex-wrap:wrap;position:relative;z-index:2}
+    .flower{border:0;background:transparent;color:var(--cream);display:flex;flex-direction:column;align-items:center;gap:12px;transition:.25s;min-width:100px}
+    .flower:hover{transform:translateY(-8px) scale(1.04)}.flower .bloom{font-size:48px;filter:drop-shadow(0 0 15px #f4d99a55)}.flower small{font-size:11px;letter-spacing:.08em;color:#e4d8b9}
+    .garden-message{min-height:56px;margin:25px auto 0;text-align:center;color:#f2dfb0;font:italic 20px "Playfair Display",serif;max-width:700px}
+    .memories{background:#f7f0df;color:var(--ink)}
+    .memories .section-head p{color:#6e8073}
+    .memory-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;max-width:1120px;margin:auto}
+    .memory-card{background:#fffdf7;border-radius:18px;overflow:hidden;box-shadow:0 12px 35px #18392b12;transform:rotate(var(--tilt,0deg));transition:.3s}
+    .memory-card:hover{transform:translateY(-8px) rotate(0);box-shadow:0 20px 40px #18392b20}
+    .memory-card img{width:100%;height:260px;object-fit:cover;display:block;background:#e8e0cf}
+    .memory-copy{padding:20px 21px 23px}.memory-tag{font-size:9px;text-transform:uppercase;letter-spacing:.18em;color:#9b8a5d}
+    .memory-copy h3{font:600 23px "Playfair Display",serif;margin:9px 0 8px}
+    .memory-copy p{font-size:13px;line-height:1.75;color:#68766d;margin:0}
+    .timeline{background:#1b4035}
+    .timeline-list{max-width:760px;margin:auto;position:relative}
+    .timeline-list:before{content:"";position:absolute;left:17px;top:8px;bottom:8px;width:1px;background:#d9c38c66}
+    .moment{display:grid;grid-template-columns:36px 1fr;gap:22px;margin:0 0 28px;position:relative}
+    .dot{width:10px;height:10px;border:2px solid var(--gold);background:#1b4035;border-radius:50%;margin:7px 0 0 12px;box-shadow:0 0 0 5px #e9c77c18}
+    .moment-card{border:1px solid #ffffff20;background:#ffffff08;border-radius:15px;padding:20px 23px}
+    .moment-card strong{font:500 22px "Playfair Display",serif;color:#f0d99e}.moment-card p{margin:8px 0 0;color:#c5d5c8;font-size:13px;line-height:1.75}
+    .wish{background:radial-gradient(ellipse at 50% 0%,#55765b66,transparent 60%),#102823;text-align:center}
+    .wish-card{max-width:800px;margin:auto;padding:clamp(30px,6vw,65px);border:1px solid #e9c77c66;border-radius:28px;background:#ffffff08;box-shadow:0 25px 80px #0002}
+    .wish-card .big-quote{font:italic clamp(26px,4vw,42px)/1.35 "Playfair Display",serif;color:#fff5df}
+    .wish-card p{color:#c7d7c8;line-height:1.9;font-size:14px}
+    .expand-btn{margin-top:18px;border:1px solid var(--gold);background:transparent;color:var(--gold);padding:13px 22px;border-radius:99px;transition:.2s}
+    .expand-btn:hover{background:var(--gold);color:var(--night)}
+    .expanded-wish{max-height:0;overflow:hidden;transition:max-height .8s ease,opacity .5s;opacity:0;text-align:left}
+    .expanded-wish.show{max-height:700px;opacity:1;margin-top:25px}
+    .expanded-wish p{margin:0 0 14px}
+    .signature{margin-top:28px;color:#e9c77c;font:italic 22px "Playfair Display",serif}
+    footer{text-align:center;padding:30px 20px 45px;background:#0c201c;color:#879b8b;font-size:11px;letter-spacing:.08em}
+    .lightbox{position:fixed;inset:0;background:#071511ed;z-index:20;display:none;place-items:center;padding:25px}
+    .lightbox.open{display:grid}.lightbox img{max-width:min(92vw,1000px);max-height:78vh;object-fit:contain;border-radius:12px;box-shadow:0 20px 80px #0008}
+    .lightbox button{position:absolute;top:20px;right:25px;border:1px solid #ffffff55;background:#ffffff12;color:white;border-radius:50%;width:42px;height:42px;font-size:22px}
+    .toast{position:fixed;bottom:24px;left:50%;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:#f5e8c8;color:#19382e;border-radius:99px;padding:12px 18px;font-size:12px;z-index:30;transition:.3s;box-shadow:0 10px 35px #0004}
+    .toast.show{opacity:1;transform:translate(-50%,0)}
+    @media(max-width:800px){.memory-grid{grid-template-columns:repeat(2,1fr)}.memory-card img{height:220px}.section{padding-top:82px;padding-bottom:82px}.moon{right:9%;top:12%;width:52px;height:52px}.moon:after{width:52px;height:52px;left:14px}}
+    @media(max-width:560px){.topbar{padding:18px}.brand{font-size:10px}.sound{padding:9px 12px}.hero-sub{font-size:13px}.memory-grid{grid-template-columns:1fr;max-width:430px}.memory-card{transform:none}.memory-card img{height:280px}.garden-stage{min-height:420px}.garden-buttons{gap:25px 12px}.flower{min-width:105px}.flower .bloom{font-size:42px}.moment{gap:12px}.moment-card{padding:17px}.moment-card strong{font-size:20px}}
+    @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+  </style>
 </head>
-
 <body>
-
-<header class="hero">
-  <div class="hero-flower f1">🌸</div>
-  <div class="hero-flower f2">🌷</div>
-  <div class="hero-flower f3">🌼</div>
-  <div class="hero-flower f4">🌺</div>
-
-  <div class="hero-content">
-    <div class="eyebrow">A special day for someone special</div>
-    <h1>Happy Birthday</h1>
-    <h2>THU HOÀI</h2>
-    <p>
-      Hôm nay là một ngày thật đặc biệt,
-      bởi thế giới đã trở nên xinh đẹp hơn
-      kể từ ngày một cô gái tuyệt vời xuất hiện.
-    </p>
-    <button class="main-btn" onclick="document.getElementById('message').scrollIntoView()">
-      KHÁM PHÁ MÓN QUÀ NHỎ
-    </button>
-  </div>
+<div class="grain"></div>
+<header class="topbar">
+  <div class="brand"><span class="brand-mark">✦</span> A LITTLE GARDEN FOR THU HOÀI</div>
+  <button class="sound" id="musicBtn" type="button">♫ Golden hour · mở nhạc</button>
 </header>
 
-<section class="message-section" id="message">
-  <div class="section-inner">
-    <div class="section-heading">
-      <small>A LITTLE LETTER FOR YOU</small>
-      <h2>Gửi Thu Hoài thân mến</h2>
-      <p>Một chút yêu thương được gói ghém trong ngày đặc biệt này.</p>
+<main>
+  <section class="hero" id="home">
+    <div class="moon"></div>
+    <span class="firefly" style="top:25%;left:18%;animation-delay:.3s"></span>
+    <span class="firefly" style="top:40%;left:78%;animation-delay:1.4s"></span>
+    <span class="firefly" style="top:72%;left:24%;animation-delay:2.2s"></span>
+    <span class="firefly" style="top:68%;left:84%;animation-delay:.8s"></span>
+    <div class="hero-content">
+      <div class="eyebrow">A tiny universe, made just for you</div>
+      <h1 class="serif">Dear <em>Thu Hoài</em></h1>
+      <p class="hero-sub">Có những người khiến một ngày bình thường cũng trở nên đáng nhớ. Hôm nay, khu vườn nhỏ này nở hoa chỉ để dành tặng cậu.</p>
+      <button class="open-garden" id="enterBtn">Mở cánh cổng khu vườn <span aria-hidden="true">↗</span></button>
     </div>
+    <div class="scroll-note">scroll gently · there is magic below</div>
+  </section>
 
-    <div class="message-card">
-      <div class="flower">💐</div>
-      <p>
-        Chúc mừng sinh nhật Thu Hoài!
-      </p>
-      <p>
-        Mong rằng tuổi mới sẽ dịu dàng với cậu như những cánh hoa
-        đón nắng ban mai. Chúc cậu luôn giữ được nụ cười rạng rỡ,
-        trái tim ấm áp và niềm tin vào những điều tốt đẹp.
-      </p>
-      <p>
-        Hy vọng mọi dự định mà cậu ấp ủ đều sẽ dần trở thành hiện thực.
-        Những ngày buồn sẽ chóng qua, những ngày vui sẽ ở lại thật lâu,
-        và trên hành trình phía trước luôn có những người chân thành
-        yêu thương, trân trọng cậu.
-      </p>
-      <p>
-        Hãy cứ xinh đẹp theo cách riêng của mình, cứ tự tin,
-        cứ tỏa sáng và đừng bao giờ quên rằng cậu xứng đáng
-        với tất cả những điều tuyệt vời nhất.
-      </p>
-      <div class="signature">With lots of love ♡</div>
+  <section class="section garden" id="garden">
+    <div class="section-head">
+      <div class="kicker">Chapter I · The enchanted garden</div>
+      <h2>Chạm vào một điều kỳ diệu</h2>
+      <p>Mỗi bông hoa cất giấu một lời nhắn. Chọn thử nhé — khu vườn này hơi nhiều chuyện, nhưng toàn chuyện tốt về cậu thôi.</p>
     </div>
-  </div>
-</section>
-
-<section class="wishes-section">
-  <div class="section-inner">
-    <div class="section-heading">
-      <small>MY WISHES FOR YOU</small>
-      <h2>Tuổi mới, ngàn điều hạnh phúc</h2>
-      <p>Ba điều ước nhỏ dành tặng cô gái đặc biệt.</p>
-    </div>
-
-    <div class="wish-grid">
-      <div class="wish">
-        <div class="symbol">🌷</div>
-        <h3>Luôn hạnh phúc</h3>
-        <p>
-          Mong cậu luôn có thật nhiều lý do để mỉm cười,
-          bình yên trong tâm hồn và hạnh phúc từ những
-          điều giản dị nhất.
-        </p>
-      </div>
-
-      <div class="wish">
-        <div class="symbol">✨</div>
-        <h3>Luôn tỏa sáng</h3>
-        <p>
-          Chúc mọi ước mơ đều có cơ hội nở hoa,
-          mọi nỗ lực đều được đền đáp và cậu luôn
-          tự hào về chính mình.
-        </p>
-      </div>
-
-      <div class="wish">
-        <div class="symbol">🦋</div>
-        <h3>Luôn được yêu thương</h3>
-        <p>
-          Mong bên cạnh cậu luôn có những người
-          chân thành, những tình cảm ấm áp
-          và những kỷ niệm thật đẹp.
-        </p>
+    <div class="garden-stage">
+      <div class="garden-instruction">CHỌN MỘT BÔNG HOA ĐỂ MỞ LỜI NHẮN</div>
+      <div class="garden-buttons">
+        <button class="flower" data-message="Chúc cậu luôn có đủ bình tĩnh trước deadline và đủ tỉnh táo để không nhấn “gửi” khi chưa đính kèm file."><span class="bloom">🌷</span><small>Hoa deadline</small></button>
+        <button class="flower" data-message="Mong mọi điều cậu cố gắng đều có ngày đơm hoa. Còn những ngày chưa nở, cứ nghỉ một chút rồi chăm tiếp nhé."><span class="bloom">🌼</span><small>Hoa may mắn</small></button>
+        <button class="flower" data-message="Chúc cậu xinh đẹp rạng rỡ đến mức camera trước cũng phải tự động bật chế độ chân dung."><span class="bloom">🌸</span><small>Hoa nhan sắc</small></button>
+        <button class="flower" data-message="Một ngày nào đó, cậu sẽ nhìn lại và thấy: hóa ra mình đã đi xa hơn mình tưởng rất nhiều."><span class="bloom">🪻</span><small>Hoa ước mơ</small></button>
       </div>
     </div>
-  </div>
-</section>
+    <div class="garden-message" id="gardenMessage" aria-live="polite">“Một cái chạm nhỏ, một lời chúc thật to.”</div>
+  </section>
 
-<section class="gallery-section">
-  <div class="section-inner">
-    <div class="section-heading">
-      <small>A LITTLE FLOWER GARDEN</small>
-      <h2>Khu vườn dành riêng cho cậu</h2>
-      <p>Mỗi bông hoa là một lời chúc, mỗi khoảnh khắc là một niềm vui.</p>
+  <section class="section memories" id="memories">
+    <div class="section-head">
+      <div class="kicker">Chapter II · Little pieces of you</div>
+      <h2>Album những khoảnh khắc</h2>
+      <p>Một vài lát cắt rất đời thường — học hành, sự kiện, những ngày bận rộn và cả những khoảnh khắc không cần tạo dáng vẫn có ảnh đẹp.</p>
     </div>
-
-    <div class="gallery">
-      <div class="photo">
-        <img src="https://images.unsplash.com/photo-1490750967868-88aa4486c946?w=700" alt="Bó hoa pastel">
-        <span>Mong cậu luôn rực rỡ</span>
-      </div>
-      <div class="photo">
-        <img src="https://images.unsplash.com/photo-1523438885200-e635ba2c371e?w=700" alt="Hoa hồng">
-        <span>Mong tình yêu luôn ở bên</span>
-      </div>
-      <div class="photo">
-        <img src="https://images.unsplash.com/photo-1526047932273-341f2a7631f9?w=700" alt="Hoa tươi">
-        <span>Mong những điều tốt đẹp</span>
-      </div>
-      <div class="photo">
-        <img src="https://images.unsplash.com/photo-1513151233558-d860c5398176?w=700" alt="Trang trí sinh nhật">
-        <span>Mong mỗi ngày đều đáng nhớ</span>
-      </div>
-      <div class="photo">
-        <img src="https://images.unsplash.com/photo-1530103862676-de8c9debad1d?w=700" alt="Bóng bay sinh nhật">
-        <span>Mong ước mơ thành hiện thực</span>
-      </div>
-      <div class="photo">
-        <img src="https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?w=700" alt="Bánh sinh nhật">
-        <span>Một ngày sinh nhật thật ngọt ngào</span>
-      </div>
+    <div class="memory-grid">
+      <article class="memory-card" style="--tilt:-1deg">
+        <img src="assets/study-moment.webp" alt="Khoảnh khắc ngồi học bên laptop" loading="lazy">
+        <div class="memory-copy"><div class="memory-tag">01 · Study mode</div><h3>Học là chính, chill là phụ</h3><p>Gương mặt tập trung như thể chiếc laptop đang nợ mình một lời giải thích. Mong mọi bài tập đều chịu đầu hàng trước cậu.</p></div>
+      </article>
+      <article class="memory-card" style="--tilt:1deg">
+        <img src="assets/portrait-stage.webp" alt="Chân dung trong một sự kiện" loading="lazy">
+        <div class="memory-copy"><div class="memory-tag">02 · Main character</div><h3>Nhân vật chính xuất hiện</h3><p>Ánh đèn sân khấu có thể sáng, nhưng thần thái mới là thứ khiến người ta chú ý. Hôm nay cứ tự tin chiếm spotlight nhé.</p></div>
+      </article>
+      <article class="memory-card" style="--tilt:-.7deg">
+        <img src="assets/event-memory.webp" alt="Khoảnh khắc tập thể tại sự kiện" loading="lazy">
+        <div class="memory-copy"><div class="memory-tag">03 · The good company</div><h3>Đi cùng nhau, vui hơn nhiều</h3><p>Một tấm ảnh đông người, nhiều câu chuyện. Chúc cậu luôn gặp những người tử tế và có thật nhiều dịp để cùng nhau tạo kỷ niệm.</p></div>
+      </article>
+      <article class="memory-card" style="--tilt:.8deg">
+        <img src="assets/classroom-blue.webp" alt="Khoảnh khắc vui trong lớp học" loading="lazy">
+        <div class="memory-copy"><div class="memory-tag">04 · Candid moment</div><h3>Không cần nghiêm túc 24/7</h3><p>Đôi khi thành tựu lớn nhất trong buổi học là… giữ được sự tỉnh táo. Chúc cậu luôn có nhiều tiếng cười như thế này.</p></div>
+      </article>
+      <article class="memory-card" style="--tilt:-1deg">
+        <img src="assets/presentation-day.webp" alt="Một buổi thuyết trình trên lớp" loading="lazy">
+        <div class="memory-copy"><div class="memory-tag">05 · Speak up</div><h3>Thuyết trình cũng phải có khí chất</h3><p>Người trình bày, người lắng nghe, người âm thầm cầu slide đừng lỗi font. Chúc mọi lần đứng trước đám đông đều thật tự tin.</p></div>
+      </article>
+      <article class="memory-card" style="--tilt:1deg">
+        <img src="assets/navy-jacket.webp" alt="Khoảnh khắc đời thường trong lớp" loading="lazy">
+        <div class="memory-copy"><div class="memory-tag">06 · Just being you</div><h3>Phiên bản rất riêng</h3><p>Không cần lúc nào cũng phải hoàn hảo hay rực rỡ. Cứ là cậu thôi — vui vẻ, chân thành và ngày càng tốt hơn.</p></div>
+      </article>
     </div>
-  </div>
-</section>
+  </section>
 
-<section class="secret-section">
-  <div class="section-inner">
-    <div class="section-heading">
-      <small>A SECRET MESSAGE</small>
-      <h2>Cậu có một món quà bí mật!</h2>
-      <p>Nhấn vào chiếc hộp nhỏ để mở món quà cuối cùng nhé.</p>
+  <section class="section timeline">
+    <div class="section-head">
+      <div class="kicker">Chapter III · A little timeline</div>
+      <h2>Những điều đang chờ phía trước</h2>
+      <p>Không phải lời tiên tri, chỉ là vài điều đẹp đẽ mà khu vườn này mong sẽ được nhìn thấy trong hành trình tiếp theo của cậu.</p>
     </div>
-
-    <button class="envelope" onclick="openSecret()">✉</button>
-
-    <div class="secret-message" id="secret">
-      <h3 style="color:#b45f8b; margin-bottom:15px;">
-        Dear Thu Hoài,
-      </h3>
-      <p>
-        Có thể món quà này không quá lớn lao,
-        nhưng từng dòng chữ đều chứa đựng những lời chúc chân thành nhất.
-        Mong rằng khi nhìn lại ngày hôm nay, cậu sẽ nhớ rằng
-        mình luôn là một người đặc biệt và xứng đáng được yêu thương.
-      </p>
-      <p style="margin-top:15px;">
-        Chúc cậu một tuổi mới thật xinh đẹp,
-        thật nhiều niềm vui và luôn gặp được những điều tử tế.
-      </p>
-      <p style="font-family:'Dancing Script';font-size:28px;color:#b45f8b;margin-top:15px;">
-        Happy Birthday, Thu Hoài!
-      </p>
+    <div class="timeline-list">
+      <div class="moment"><span class="dot"></span><div class="moment-card"><strong>Những cánh cửa mới</strong><p>Mong cậu gặp đúng cơ hội, đúng người đồng hành và đủ dũng khí để bước qua những cánh cửa mình từng nghĩ là quá xa.</p></div></div>
+      <div class="moment"><span class="dot"></span><div class="moment-card"><strong>Những thành tựu xứng đáng</strong><p>Mong công sức âm thầm được ghi nhận, mục tiêu lớn dần thành hiện thực và mỗi lần nhìn lại đều thấy tự hào về chính mình.</p></div></div>
+      <div class="moment"><span class="dot"></span><div class="moment-card"><strong>Những ngày bình yên</strong><p>Mong ngoài thành công còn có sức khỏe, những bữa ăn ngon, giấc ngủ đủ dài và những người khiến cậu được là chính mình.</p></div></div>
     </div>
-  </div>
-</section>
+  </section>
 
-<section class="final-section">
-  <div>
-    <div style="font-size:55px;margin-bottom:20px;">🌸 ✨ 🌷</div>
-    <h2>Shine like a flower</h2>
-    <p>
-      Chúc Thu Hoài một hành trình tuổi mới<br>
-      đầy ắp yêu thương, tiếng cười và những điều kỳ diệu.
-    </p>
-    <p style="color:#b45f8b;font-weight:700;margin-top:28px;">
-      HAPPY BIRTHDAY TO YOU ♡
-    </p>
-  </div>
-</section>
+  <section class="section wish" id="wish">
+    <div class="section-head">
+      <div class="kicker">Final chapter · A wish for you</div>
+      <h2>Gửi cậu, vào ngày đặc biệt</h2>
+    </div>
+    <div class="wish-card">
+      <div class="big-quote">“Mong tuổi mới của cậu dịu dàng như nắng sớm, rực rỡ như hoàng hôn và ngập tràn những điều xứng đáng.”</div>
+      <p>Chúc mừng sinh nhật Thu Hoài. Mong cậu luôn giữ được sự tự tin, lòng tốt và nét riêng làm nên chính mình.</p>
+      <button class="expand-btn" id="expandWish" aria-expanded="false">Hãy mở rộng lời chúc +</button>
+      <div class="expanded-wish" id="expandedWish">
+        <p>Chúc cậu sẽ ngày càng thành công — không chỉ trong học tập hay công việc, mà còn trong việc xây dựng một cuộc sống mà cậu thật sự yêu thích. Mong những mục tiêu từng khiến cậu hồi hộp sẽ dần nằm trong danh sách những điều cậu đã làm được.</p>
+        <p>Và tất nhiên, hãy xinh đẹp hơn nữa — theo cách cậu muốn, bằng sự tự tin, khỏe mạnh, vui vẻ và ánh mắt luôn có điều để mong chờ. Mong cậu luôn có đủ bản lĩnh để theo đuổi điều mình tin, đủ kiên nhẫn với những ngày chưa như ý và đủ yêu thương để không quá khắt khe với bản thân.</p>
+        <p>Nếu có lúc mệt, hãy nhớ rằng cậu không cần phải tỏa sáng mọi phút giây. Cứ nghỉ ngơi, nạp lại năng lượng rồi tiếp tục nở hoa theo nhịp của riêng mình. Chúc cho tuổi mới có thật nhiều cơ hội, những chuyến đi đáng nhớ, những người bạn chân thành và những bất ngờ khiến cậu mỉm cười.</p>
+        <p><strong>Chúc Thu Hoài một tuổi mới thật rực rỡ. Thành công hơn, xinh đẹp hơn, hạnh phúc hơn — và luôn là phiên bản mà chính cậu tự hào nhất.</strong></p>
+      </div>
+      <div class="signature">With a little stardust ✦</div>
+    </div>
+  </section>
+</main>
 
-<footer>
-  Made with love, especially for Thu Hoài ♡
-</footer>
-
-<button id="musicBtn" onclick="toggleMusic()">♫ Bật nhạc</button>
+<footer>MADE WITH CARE · ONE LITTLE GARDEN, A THOUSAND GOOD WISHES</footer>
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Xem ảnh lớn">
+  <button id="closeLightbox" aria-label="Đóng">×</button><img id="lightboxImage" alt="Ảnh phóng to">
+</div>
+<div class="toast" id="toast" role="status"></div>
 
 <script>
-function openSecret() {
-  const box = document.getElementById('secret');
-  box.classList.toggle('show');
-  if (box.classList.contains('show')) {
-    box.scrollIntoView({ behavior: 'smooth', block: 'center' });
-  }
-}
+  const $ = (s, root=document) => root.querySelector(s);
+  const toast = (message) => {
+    const el = $('#toast'); el.textContent = message; el.classList.add('show');
+    clearTimeout(window.toastTimer); window.toastTimer = setTimeout(()=>el.classList.remove('show'), 2600);
+  };
 
-// Hiệu ứng cánh hoa rơi
-const petals = ['🌸', '🌷', '✿', '❀', '✨'];
+  $('#enterBtn').addEventListener('click', () => {
+    $('#garden').scrollIntoView({behavior:'smooth'});
+    toast('Cánh cổng đã mở. Chào mừng cậu đến khu vườn!');
+  });
 
-function createPetal() {
-  const petal = document.createElement('div');
-  petal.className = 'petal';
-  petal.textContent = petals[Math.floor(Math.random() * petals.length)];
-  petal.style.left = Math.random() * 100 + 'vw';
-  petal.style.fontSize = (12 + Math.random() * 17) + 'px';
-  petal.style.animationDuration = (6 + Math.random() * 7) + 's';
-  document.body.appendChild(petal);
-  setTimeout(() => petal.remove(), 14000);
-}
+  document.querySelectorAll('.flower').forEach(button => {
+    button.addEventListener('click', () => {
+      $('#gardenMessage').textContent = '“' + button.dataset.message + '”';
+      button.animate([{transform:'scale(1)'},{transform:'scale(1.13)'},{transform:'scale(1)'}],{duration:420});
+    });
+  });
 
-setInterval(createPetal, 650);
+  $('#expandWish').addEventListener('click', () => {
+    const panel = $('#expandedWish');
+    const isOpen = panel.classList.toggle('show');
+    $('#expandWish').textContent = isOpen ? 'Thu gọn lời chúc −' : 'Hãy mở rộng lời chúc +';
+    $('#expandWish').setAttribute('aria-expanded', String(isOpen));
+  });
 
-// Nhạc nền tự tạo bằng Web Audio API
-let audioContext;
-let musicTimer;
-let musicPlaying = false;
-let noteIndex = 0;
+  document.querySelectorAll('.memory-card img').forEach(img => {
+    img.addEventListener('click', () => {
+      $('#lightboxImage').src = img.src;
+      $('#lightboxImage').alt = img.alt;
+      $('#lightbox').classList.add('open');
+    });
+    img.style.cursor = 'zoom-in';
+  });
+  const closeLightbox = () => $('#lightbox').classList.remove('open');
+  $('#closeLightbox').addEventListener('click', closeLightbox);
+  $('#lightbox').addEventListener('click', e => { if(e.target.id === 'lightbox') closeLightbox(); });
+  document.addEventListener('keydown', e => { if(e.key === 'Escape') closeLightbox(); });
 
-const melody = [
-  523.25, 659.25, 783.99, 659.25,
-  587.33, 698.46, 880, 698.46,
-  523.25, 659.25, 783.99, 1046.5,
-  880, 783.99, 659.25, 587.33
-];
-
-function playNote(freq) {
-  if (!audioContext) return;
-  const osc = audioContext.createOscillator();
-  const gain = audioContext.createGain();
-
-  osc.type = 'sine';
-  osc.frequency.value = freq;
-  gain.gain.setValueAtTime(0.0001, audioContext.currentTime);
-  gain.gain.exponentialRampToValueAtTime(0.07, audioContext.currentTime + 0.08);
-  gain.gain.exponentialRampToValueAtTime(0.0001, audioContext.currentTime + 0.65);
-
-  osc.connect(gain);
-  gain.connect(audioContext.destination);
-
-  osc.start();
-  osc.stop(audioContext.currentTime + 0.7);
-}
-
-async function toggleMusic() {
-  const button = document.getElementById('musicBtn');
-
-  if (!audioContext) {
-    audioContext = new (window.AudioContext || window.webkitAudioContext)();
-  }
-
-  if (audioContext.state === 'suspended') {
-    await audioContext.resume();
-  }
-
-  musicPlaying = !musicPlaying;
-
-  if (musicPlaying) {
-    button.textContent = '♫ Tắt nhạc';
-    playNote(melody[noteIndex++ % melody.length]);
-    musicTimer = setInterval(() => {
-      playNote(melody[noteIndex++ % melody.length]);
-    }, 650);
-  } else {
-    button.textContent = '♫ Bật nhạc';
-    clearInterval(musicTimer);
-  }
-}
+  // Không tự phát nhạc: trình duyệt thường chặn autoplay. Nút mở kết quả nghe hợp pháp.
+  $('#musicBtn').addEventListener('click', () => {
+    window.open('https://open.spotify.com/search/Golden%20Hour%20JVKE', '_blank', 'noopener,noreferrer');
+    toast('Đã mở Spotify. Chọn “golden hour” của JVKE để phát nhạc nhé.');
+  });
 </script>
-
 </body>
 </html>
