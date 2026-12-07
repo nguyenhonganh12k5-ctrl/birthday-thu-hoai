@@ -1,0 +1,791 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nguyên mẫu Cake 2in1 Standard – Kiểm soát nguồn tiền và nghĩa vụ trả nợ (Nhóm 09, FIN120A)</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5/vietnamese-400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5/vietnamese-600.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5/vietnamese-700.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5/vietnamese-800.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5/latin-400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5/latin-700.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5/latin-800.css">
+<style>
+:root{
+  --ink:#1E1530; --muted:#6B6780; --line:#EEEAF4; --soft:#F8F6FC;
+  --violet:#6D28D9; --violet-ink:#5B21B6; --magenta:#8B1FA9; --chip:#F1EBFD; --ico:#F3EEFD;
+  --yellow:#FCD535; --green:#15803D; --green-bg:#E7F7EE; --red:#C0262D; --red-bg:#FDECEE;
+  --warn:#7A5A10; --warn-bg:#FDF5D8;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{font-family:Inter,"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;color:var(--ink);
+  background:radial-gradient(1200px 600px at 20% -10%,#EDE4FF 0,transparent 60%),radial-gradient(900px 500px at 110% 110%,#FFE9F4 0,transparent 55%),#F6F4FA;}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+input{font:inherit}
+.disclaimer{background:#1E1530;color:#F3F0FA;font-size:13px;text-align:center;padding:8px 16px;line-height:1.45}
+.disclaimer b{color:var(--yellow)}
+.layout{display:grid;grid-template-columns:minmax(260px,330px) auto minmax(260px,330px);gap:36px;justify-content:center;align-items:start;padding:28px 24px 40px}
+.panel{background:#fff;border:1px solid #ECE7F4;border-radius:22px;padding:20px 20px 18px;box-shadow:0 10px 30px rgba(60,30,110,.06)}
+.panel h1{font-size:19px;line-height:1.3;font-weight:800;letter-spacing:-.2px}
+.panel h2{font-size:12px;font-weight:700;letter-spacing:1.4px;text-transform:uppercase;color:var(--muted);margin:18px 0 8px}
+.panel p{font-size:13.5px;line-height:1.55;color:#4B4763}
+.flow{display:flex;flex-direction:column;gap:6px;margin-top:4px}
+.flow button{display:flex;gap:10px;align-items:center;text-align:left;padding:9px 10px;border-radius:12px;font-size:13.5px;border:1px solid transparent}
+.flow button:hover{background:var(--soft);border-color:#ECE7F4}
+.flow button.on{background:var(--chip);border-color:#E0D3FB;color:var(--violet-ink);font-weight:700}
+.flow .n{flex:0 0 24px;height:24px;border-radius:8px;background:#F1EEF7;color:var(--muted);font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.flow button.on .n{background:var(--violet);color:#fff}
+.reset{margin-top:14px;width:100%;height:40px;border-radius:12px;border:1.5px dashed #D9D1E8;color:var(--muted);font-size:13px;font-weight:600}
+.reset:hover{border-color:var(--violet);color:var(--violet)}
+.tagrow{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.tag{font-size:12px;font-weight:700;padding:5px 9px;border-radius:999px;background:var(--chip);color:var(--violet-ink)}
+.tag.p1{background:#FCE7F3;color:#9D174D}.tag.p2{background:#E0F2FE;color:#075985}.tag.p3{background:#ECFCCB;color:#3F6212}
+.tag.fig{background:#FEF3C7;color:#78350F}
+.ann-title{font-size:17px;font-weight:800;margin-top:12px;line-height:1.35}
+.ann-list{margin:10px 0 0 0;padding-left:18px;font-size:13.5px;line-height:1.55;color:#4B4763}
+.ann-list li{margin-bottom:6px}
+.state{display:grid;grid-template-columns:1fr auto;gap:6px 10px;font-size:13px;margin-top:4px}
+.state span:nth-child(odd){color:var(--muted)} .state span:nth-child(even){font-weight:700;text-align:right}
+.stage{display:flex;justify-content:center}
+.scaler{transform-origin:top left}
+
+/* ---------- device ---------- */
+.device{width:390px;height:844px;border-radius:58px;background:#17122B;padding:12px;box-shadow:0 30px 70px rgba(40,10,80,.28),inset 0 0 0 2px #2b2347}
+.screen{position:relative;width:100%;height:100%;border-radius:47px;overflow:hidden;overflow:clip;background:#fff}
+.statusbar{position:absolute;top:0;left:0;right:0;height:50px;z-index:30;display:flex;align-items:center;justify-content:space-between;padding:6px 30px 0 34px;color:#fff;font-weight:700;font-size:15px;pointer-events:none}
+.island{position:absolute;left:50%;top:11px;transform:translateX(-50%);width:118px;height:34px;border-radius:20px;background:#120D22}
+.sb-ico{display:flex;gap:6px;align-items:center;color:#2A1650}
+.hero{position:absolute;top:0;left:0;right:0;height:300px;color:#fff;padding:62px 24px 0;
+  background:linear-gradient(140deg,#6A22D8 0%,#9A1CB8 48%,#D21C82 100%);overflow:hidden;overflow:clip}
+.sun{position:absolute;width:232px;height:232px;border-radius:50%;background:var(--yellow);right:-74px;top:-66px}
+.bub{position:absolute;border-radius:50%;background:rgba(255,255,255,.08)}
+.hero-top{position:relative;display:flex;align-items:center;gap:10px;height:46px}
+.logo{font-weight:800;font-size:42px;letter-spacing:-2px;line-height:1}
+.logo i{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--yellow);margin-left:2px;vertical-align:baseline}
+.back{width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.16);display:flex;align-items:center;justify-content:center;color:#fff}
+.back:hover{background:rgba(255,255,255,.26)}
+.homebtn{position:absolute;right:-4px;top:2px;width:42px;height:42px;display:flex;align-items:center;justify-content:center;color:#2A1650;border-radius:50%}
+.homebtn:hover{background:rgba(0,0,0,.06)}
+.eyebrow{position:relative;margin-top:18px;font-size:12px;font-weight:700;letter-spacing:2.2px;opacity:.95}
+.eyebrow em{font-style:normal;background:rgba(255,255,255,.18);border-radius:6px;padding:2px 6px;margin-left:6px;letter-spacing:1px;font-size:10px}
+.title{position:relative;font-size:30px;font-weight:800;letter-spacing:-.6px;line-height:1.15;margin-top:6px}
+.sub{position:relative;font-size:17px;margin-top:6px;opacity:.95;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.title.l{font-size:26px}.title.xl{font-size:23px}
+.sub b{font-weight:800}
+.sheet{position:absolute;top:218px;left:0;right:0;bottom:0;background:#fff;border-radius:30px 30px 0 0;padding:20px 20px 0;overflow-y:auto;overflow-x:hidden;z-index:5;scrollbar-width:none}
+.sheet::-webkit-scrollbar{display:none}
+.sheet-inner{padding-bottom:150px}
+.sheet-inner.noncta{padding-bottom:70px}
+.blobs{position:absolute;left:0;right:0;bottom:0;height:60px;z-index:6;pointer-events:none}
+.blobs i{position:absolute;border-radius:50%}
+.blobs .b1{width:180px;height:70px;left:-40px;bottom:-30px;background:#1EA2E6}
+.blobs .b2{width:240px;height:70px;left:90px;bottom:-44px;background:#4CC556}
+.blobs .b3{width:170px;height:60px;right:-40px;bottom:-34px;background:#B5DA3A}
+.homebar{position:absolute;left:50%;bottom:9px;transform:translateX(-50%);width:120px;height:5px;border-radius:3px;background:#2E2742;z-index:9}
+.ctabar{position:absolute;left:20px;right:20px;bottom:30px;z-index:8;display:flex;flex-direction:column;gap:10px}
+.ctabar::before{content:"";position:absolute;left:-20px;right:-20px;top:-24px;bottom:-40px;background:linear-gradient(180deg,rgba(255,255,255,0) 0,#fff 26px);z-index:-1}
+.btn{height:54px;border-radius:27px;background:var(--yellow);font-weight:800;font-size:17px;color:#1E1530;box-shadow:0 8px 18px rgba(252,213,53,.35);transition:transform .08s,filter .15s}
+.btn:hover{filter:brightness(1.03)} .btn:active{transform:scale(.985)}
+.btn[disabled]{background:#EFEBF5;color:#A49FB4;box-shadow:none;cursor:not-allowed}
+.btn2{height:48px;border-radius:24px;border:1.5px solid #E5E0EE;background:#fff;color:var(--violet-ink);font-weight:700;font-size:15.5px;display:flex;align-items:center;justify-content:center;gap:8px}
+.btn2:hover{border-color:#CDBEF0}
+
+/* ---------- content atoms ---------- */
+.chip{min-height:46px;border-radius:16px;background:var(--chip);color:var(--violet-ink);display:flex;align-items:center;justify-content:center;gap:9px;font-weight:700;font-size:15.5px;padding:8px 14px;text-align:center;margin-bottom:6px}
+.chip.ok{background:var(--green-bg);color:var(--green)} .chip.err{background:var(--red-bg);color:var(--red)} .chip.warn{background:var(--warn-bg);color:var(--warn)}
+.chip.caps{text-transform:uppercase;letter-spacing:.4px;font-size:13px}
+.row{display:flex;gap:14px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.row.tap{cursor:pointer}.row.tap:hover{background:linear-gradient(90deg,transparent,#FBF9FE,transparent)}
+.ico{flex:0 0 42px;height:42px;border-radius:13px;background:var(--ico);color:var(--violet);display:flex;align-items:center;justify-content:center}
+.ico.g{background:var(--green-bg);color:var(--green)} .ico.r{background:var(--red-bg);color:var(--red)} .ico.y{background:var(--warn-bg);color:var(--warn)}
+.lbl{font-size:13px;color:var(--muted)}
+.val{font-size:17px;font-weight:700;line-height:1.3}
+.val.m{color:var(--magenta)} .val.g{color:var(--green)} .val.r{color:var(--red)} .val.sm{font-size:15px}
+.grow{flex:1;min-width:0}
+.chev{color:#B7B0C8}
+.note{display:flex;gap:9px;background:var(--soft);border-radius:14px;padding:12px 14px;font-size:13.5px;line-height:1.5;color:#4B4763;margin-top:12px}
+.note svg{flex:0 0 18px;color:var(--violet);margin-top:1px}
+.note.warn{background:#FFF8E6} .note.warn svg{color:#B7791F}
+.note.err{background:#FFF1F2} .note.err svg{color:var(--red)}
+.sec{font-size:12px;font-weight:700;letter-spacing:1.3px;text-transform:uppercase;color:var(--muted);margin:16px 0 4px}
+.opt{display:flex;align-items:center;gap:12px;border:1.5px solid #ECE8F3;border-radius:18px;padding:12px 14px;margin-bottom:10px;cursor:pointer;background:#fff;width:100%;text-align:left}
+.opt:hover{border-color:#DCCFF5}
+.opt.sel{border-color:#B026C9;background:#FCF5FE}
+.radio{flex:0 0 24px;height:24px;border-radius:50%;border:2px solid #CFC8DC;display:flex;align-items:center;justify-content:center}
+.opt.sel .radio{border-color:#B026C9}
+.opt.sel .radio::after{content:"";width:12px;height:12px;border-radius:50%;background:#B026C9}
+.amount{display:flex;align-items:center;gap:8px;border:1.5px solid #E5E0EE;border-radius:14px;padding:0 14px;height:50px;margin-top:8px}
+.amount input{border:0;outline:0;flex:1;font-size:18px;font-weight:700;min-width:0;background:transparent}
+.amount span{color:var(--muted);font-weight:600}
+.after{border-radius:16px;background:linear-gradient(180deg,#FBF8FF,#F6F1FD);border:1px solid #EDE5FB;padding:12px 14px;margin:4px 0 4px}
+.after .line{display:flex;justify-content:space-between;font-size:14px;padding:4px 0}
+.after .line b{font-weight:800}
+.seg{display:flex;background:#F2EFF7;border-radius:14px;padding:4px;gap:4px;margin:4px 0 10px}
+.seg button{flex:1;height:38px;border-radius:11px;font-size:14px;font-weight:700;color:var(--muted)}
+.seg button.on{background:#fff;color:var(--violet-ink);box-shadow:0 2px 8px rgba(60,30,110,.10)}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 8px}
+.pill{border:1.5px solid #E5E0EE;border-radius:999px;padding:8px 12px;font-size:13.5px;font-weight:700;color:#4B4763;background:#fff}
+.pill.on{border-color:#B026C9;background:#FCF5FE;color:#86198F}
+.switch{width:46px;height:28px;border-radius:14px;background:#DAD5E5;position:relative;flex:0 0 46px;transition:background .15s}
+.switch::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.2);transition:left .15s}
+.switch.on{background:#22A35A}.switch.on::after{left:21px}
+.badge{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:700;padding:3px 8px;border-radius:999px;background:#F1EEF7;color:#5D5872;white-space:nowrap}
+.badge.cr{background:#FCE7F6;color:#9D1C8C} .badge.ac{background:#E6F0FF;color:#1D4ED8} .badge.pd{background:var(--warn-bg);color:var(--warn)} .badge.ok{background:var(--green-bg);color:var(--green)} .badge.rj{background:var(--red-bg);color:var(--red)}
+.txn{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);cursor:pointer}
+.txn:hover{background:linear-gradient(90deg,transparent,#FBF9FE,transparent)}
+.txn .t1{font-weight:700;font-size:15px}.txn .t2{font-size:12.5px;color:var(--muted);margin-top:3px;display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.txn .amt{font-weight:800;font-size:15px;text-align:right}
+.card{position:relative;height:150px;border-radius:20px;padding:16px 18px;color:#fff;overflow:hidden;background:linear-gradient(125deg,#2A1650 0%,#5B21B6 55%,#B0218F 100%);box-shadow:0 12px 26px rgba(91,33,182,.28)}
+.card .c1{font-weight:800;font-size:20px;letter-spacing:-.5px}.card .c1 i{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--yellow);margin-left:2px}
+.card .c2{font-size:11px;letter-spacing:1.8px;font-weight:700;opacity:.85;margin-top:2px}
+.card .c3{position:absolute;left:18px;bottom:16px;font-size:15px;letter-spacing:2px;font-weight:600}
+.card .c4{position:absolute;right:18px;bottom:14px;font-size:18px;font-weight:800;font-style:italic;letter-spacing:.5px;opacity:.95}
+.card .cs{position:absolute;width:150px;height:150px;border-radius:50%;background:rgba(252,213,53,.9);right:-60px;top:-70px}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.tile{border:1px solid var(--line);border-radius:16px;padding:12px;background:#fff}
+.tile .lbl{font-size:12px;white-space:nowrap;display:flex;gap:5px;align-items:center}.tile .v{font-weight:800;font-size:16px;margin-top:6px;white-space:nowrap}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px 6px;margin-top:6px}
+.gi{display:flex;flex-direction:column;align-items:center;gap:6px;padding:8px 2px;border-radius:14px;font-size:11.5px;font-weight:600;text-align:center;line-height:1.25;color:#3B3550}
+.gi:hover{background:var(--soft)}
+.gi .ico{flex:0 0 auto;width:46px;height:46px;border-radius:15px}
+.stmt{border-radius:18px;padding:14px;background:#FFF9E3;border:1px solid #F7E6A6;margin-top:12px;display:flex;align-items:center;gap:12px;cursor:pointer}
+.stmt .grow .lbl{color:#7A6420}
+.push{position:absolute;top:52px;left:10px;right:10px;z-index:60;background:rgba(255,255,255,.97);border-radius:22px;box-shadow:0 14px 34px rgba(30,10,60,.25);padding:12px 14px;display:flex;gap:11px;transform:translateY(-200%);opacity:0;visibility:hidden;transition:transform .35s cubic-bezier(.2,.9,.3,1.2),opacity .2s,visibility .35s;cursor:pointer}
+.push.show{transform:translateY(0);opacity:1;visibility:visible}
+.push .pi{flex:0 0 38px;height:38px;border-radius:11px;background:linear-gradient(140deg,#6A22D8,#D21C82);color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;font-size:13px}
+.push .ph{font-size:12px;color:var(--muted);display:flex;justify-content:space-between}
+.push .pb{font-size:14px;font-weight:700;margin-top:2px;line-height:1.35}
+.push .pc{font-size:13px;color:#4B4763;margin-top:2px;line-height:1.35}
+.toast{position:absolute;left:50%;bottom:104px;transform:translate(-50%,20px);opacity:0;z-index:70;background:#1E1530;color:#fff;font-size:13.5px;font-weight:600;padding:10px 16px;border-radius:14px;transition:all .25s;white-space:nowrap;max-width:330px;overflow:hidden;text-overflow:ellipsis}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.modal{position:absolute;inset:0;z-index:80;background:rgba(20,10,40,.45);display:none;align-items:flex-end}
+.modal.show{display:flex}
+.msheet{width:100%;background:#fff;border-radius:28px 28px 0 0;padding:10px 20px 34px;max-height:82%;overflow:auto}
+.grab{width:42px;height:5px;border-radius:3px;background:#E0DBE9;margin:0 auto 14px}
+.msheet h3{font-size:19px;font-weight:800;margin-bottom:6px}
+.msheet p{font-size:14px;color:#4B4763;line-height:1.5}
+.sim{display:flex;gap:8px;align-items:center;justify-content:center;margin-top:10px;font-size:12px;color:var(--muted)}
+.sim button{font-size:12.5px;font-weight:700;color:#7C3AED;border:1.5px dashed #CDBEF0;border-radius:10px;padding:6px 10px;background:#FBF8FF}
+.small{font-size:12.5px;color:var(--muted);line-height:1.45}
+.mono{font-variant-numeric:tabular-nums}
+.ref a{color:var(--violet-ink);font-weight:600;text-decoration:none}
+.ref a:hover{text-decoration:underline}
+.kv{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px}
+.kv>span:first-child{color:var(--muted);flex:0 0 36%} .kv>span:last-child{font-weight:700;text-align:right;flex:1;font-size:13.5px;line-height:1.45}
+.ver{display:inline-flex;gap:6px;align-items:center;font-size:12px;font-weight:700;color:var(--violet-ink);background:var(--chip);border-radius:8px;padding:4px 8px}
+@media (max-width:1180px){
+  .layout{grid-template-columns:1fr;justify-items:center}
+  .panel{width:100%;max-width:560px}
+  .left{order:2}.stage{order:1}.right{order:3}
+}
+@media (max-width:440px){
+  .layout{padding:12px 6px 30px;gap:18px}
+}
+</style>
+</head>
+<body>
+<div class="disclaimer"><b>Nguyên mẫu học thuật</b> minh họa đề án môn FIN120A – Nhóm 09. Đây không phải ứng dụng hay trang chính thức của Cake by VPBank; mọi số liệu là dữ liệu giả định và trang không thu thập bất kỳ thông tin nào.</div>
+<div class="layout">
+  <aside class="panel left">
+    <h1>Thẻ Cake 2in1 Standard – Kiểm soát nguồn tiền và nghĩa vụ trả nợ</h1>
+    <p style="margin-top:8px">Bộ nguyên mẫu tương tác cho giải pháp ở Chương 3: liên kết quy tắc nguồn tiền, nguồn thực tế trên biên nhận và số còn phải trả theo sao kê.</p>
+    <h2>Đi theo hành trình</h2>
+    <div class="flow" id="flow"></div>
+    <button class="reset" id="reset">↺ Đặt lại dữ liệu minh họa</button>
+  </aside>
+  <div class="stage"><div class="scaler" id="scaler">
+    <div class="device"><div class="screen" id="screen">
+      <div class="statusbar"><span>9:41</span><div class="island"></div><span class="sb-ico">
+        <svg width="18" height="12" viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1" fill="currentColor"/><rect x="5" y="5.5" width="3" height="6.5" rx="1" fill="currentColor"/><rect x="10" y="3" width="3" height="9" rx="1" fill="currentColor"/><rect x="15" y="0" width="3" height="12" rx="1" fill="currentColor" opacity=".45"/></svg>
+        <svg width="27" height="13" viewBox="0 0 27 13"><rect x=".5" y=".5" width="23" height="12" rx="3.5" fill="none" stroke="currentColor" opacity=".6"/><rect x="2.5" y="2.5" width="17" height="8" rx="2" fill="currentColor"/><rect x="24.5" y="4" width="2" height="5" rx="1" fill="currentColor" opacity=".6"/></svg></span></div>
+      <div id="app"></div>
+      <div class="push" id="push"></div>
+      <div class="toast" id="toast"></div>
+      <div class="modal" id="modal"><div class="msheet" id="msheet"></div></div>
+      <div class="homebar"></div>
+    </div></div>
+  </div></div>
+  <aside class="panel right">
+    <h2 style="margin-top:0">Màn hình này trong đề án</h2>
+    <div class="tagrow" id="annTags"></div>
+    <div class="ann-title" id="annTitle"></div>
+    <ul class="ann-list" id="annList"></ul>
+    <h2>Trạng thái dữ liệu minh họa</h2>
+    <div class="state" id="stateBox"></div>
+  </aside>
+</div>
+
+<script>
+(function(){
+'use strict';
+/* ================= icons ================= */
+const P = {
+  wallet:'<path d="M19 7V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/><path d="M21 11h-5a2 2 0 0 0 0 4h5z"/><path d="M3 7h16"/>',
+  card:'<rect x="2" y="5" width="20" height="14" rx="3"/><path d="M2 10h20"/><path d="M6 15h4"/>',
+  xc:'<circle cx="12" cy="12" r="9"/><path d="m15 9-6 6M9 9l6 6"/>',
+  okc:'<circle cx="12" cy="12" r="9"/><path d="m8 12.5 2.8 2.8L16.5 9.5"/>',
+  store:'<path d="M3 9.5 4.5 4h15L21 9.5"/><path d="M3 9.5a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0"/><path d="M5 12v8h14v-8"/><path d="M10 20v-5h4v5"/>',
+  globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/>',
+  phone:'<rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/>',
+  shield:'<path d="M12 3 4.5 6v6c0 4.4 3.2 7.8 7.5 9 4.3-1.2 7.5-4.6 7.5-9V6z"/><path d="m9 12 2.2 2.2L15.5 10"/>',
+  info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/>',
+  home:'<path d="M3.5 10.5 12 3.5l8.5 7"/><path d="M5.5 9v11h13V9"/><path d="M10 20v-6h4v6"/>',
+  swap:'<path d="M4 8h15l-3.5-3.5"/><path d="M20 16H5l3.5 3.5"/>',
+  lock:'<rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/>',
+  file:'<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/>',
+  coins:'<ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v6c0 1.7 3.1 3 7 3s7-1.3 7-3V6"/><path d="M5 12v6c0 1.7 3.1 3 7 3s7-1.3 7-3v-6"/>',
+  pct:'<path d="M19 5 5 19"/><circle cx="7" cy="7" r="2.5"/><circle cx="17" cy="17" r="2.5"/>',
+  hash:'<path d="M5 9h15M4 15h15M10 3 8 21M16 3l-2 18"/>',
+  cal:'<rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/>',
+  bell:'<path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20.5a2.2 2.2 0 0 0 4 0"/>',
+  clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+  inbox:'<path d="M3 13h5l1.5 3h5L16 13h5"/><path d="M5.5 5h13L21 13v6a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 19v-6z"/>',
+  eyeoff:'<path d="M3 3l18 18"/><path d="M10.6 6.1A9.8 9.8 0 0 1 12 6c5 0 8.5 4.5 9.5 6-.4.7-1.4 2-2.8 3.3M6.3 7.6C4.4 8.9 3.1 10.7 2.5 12c1 1.5 4.5 6 9.5 6 1.5 0 2.9-.4 4.1-1"/><path d="M9.9 10a3 3 0 0 0 4.1 4.1"/>',
+  gift:'<rect x="3.5" y="8" width="17" height="4" rx="1"/><path d="M5 12v8.5h14V12M12 8v12.5"/><path d="M12 8C10.5 4.5 7 4.5 7 6.5S10 8 12 8zm0 0c1.5-3.5 5-3.5 5-1.5S14 8 12 8z"/>',
+  gauge:'<path d="M4 17a8 8 0 1 1 16 0"/><path d="m12 15 4-5"/>',
+  trend:'<path d="m3 17 6-6 4 4 8-8"/><path d="M15 7h6v6"/>',
+  sigma:'<path d="M18 5H6l6 7-6 7h12"/>',
+  msg:'<path d="M4 5h16v11H9l-5 4z"/><path d="M8 9.5h8M8 12.5h5"/>',
+  load:'<path d="M12 3v3M12 18v3M4.2 7.5l2.6 1.5M17.2 15l2.6 1.5M4.2 16.5 6.8 15M17.2 9l2.6-1.5"/>',
+  chev:'<path d="m9 5 7 7-7 7"/>',
+  backarr:'<path d="M15 5 8 12l7 7"/>',
+  alert:'<path d="M12 4 2.5 20h19z"/><path d="M12 10v4.5M12 17.2v.3"/>',
+  doc2:'<path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5"/>',
+  edit:'<path d="M4 20h4L19 9l-4-4L4 16z"/>',
+  history:'<path d="M3.5 12a8.5 8.5 0 1 0 2.5-6"/><path d="M3 4v4.5h4.5M12 8v4.5l3 2"/>',
+  plus:'<path d="M12 5v14M5 12h14"/>'
+};
+function ic(n, s){ s=s||20; return '<svg width="'+s+'" height="'+s+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">'+P[n]+'</svg>'; }
+
+/* ================= helpers ================= */
+const f = n => Math.round(n).toLocaleString('vi-VN');
+const d = n => f(n)+' đồng';
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const APR = 0.48;
+const SRC = {acct:'Tài khoản thanh toán', credit:'Hạn mức tín dụng'};
+const CH = {pos:{n:'Tại cửa hàng (POS)', s:'Chỉ tại cửa hàng', i:'store'}, online:{n:'Thanh toán trực tuyến', s:'Chỉ trực tuyến', i:'globe'}, wallet:{n:'Ví Apple Pay, Google Pay, Garmin Pay', s:'Chỉ qua ví điện tử', i:'phone'}};
+
+/* ================= state ================= */
+function seed(){
+  return {
+    acct: 600000, limit: 20000000,
+    rules: {
+      pos:{primary:'acct', fallback:'reject', v:1},
+      online:{primary:'acct', fallback:'reject', v:1},
+      wallet:{primary:'acct', fallback:'reject', v:1}
+    },
+    ruleLog: [{ch:'pos', v:1, text:'Tài khoản thanh toán · từ chối khi thiếu tiền', at:'Khi kích hoạt thẻ'}],
+    stmt: {total:10000000, min:500000, paid:0, pendingPay:null, period:'Kỳ 01/05–31/05/2027', due:'15/06/2027', date:'31/05/2027'},
+    txns: [
+      {id:'GD-MH-001', m:'Siêu thị Hướng Dương', a:3200000, ch:'pos', src:'credit', pref:'credit', st:'ok', rv:'Thiết lập ban đầu', inStmt:true, d:'08/05'},
+      {id:'GD-MH-0A2', m:'Điện máy Sao Mai', a:4500000, ch:'online', src:'credit', pref:'credit', st:'ok', rv:'Thiết lập ban đầu', inStmt:true, d:'14/05'},
+      {id:'GD-MH-0A3', m:'Nhà hàng Bếp Nhà', a:1500000, ch:'pos', src:'credit', pref:'credit', st:'ok', rv:'Thiết lập ban đầu', inStmt:true, d:'21/05'},
+      {id:'GD-MH-0A4', m:'Vé tàu Bắc – Nam', a:800000, ch:'online', src:'credit', pref:'credit', st:'ok', rv:'Thiết lập ban đầu', inStmt:true, d:'27/05'},
+      {id:'GD-MH-0A5', m:'Cà phê Góc Phố', a:65000, ch:'pos', src:'acct', pref:'acct', st:'ok', rv:'POS v1', inStmt:false, d:'02/06'}
+    ],
+    seq: 3, caseSeq: 3,
+    payments: [], cases: [],
+    remind: {when:'3', hour:'09:00', where:'inbox', hide:true, on:false},
+    cb: {mode:'1x800'},
+    nv: {view:'ky', fee:false},
+    inbox: [{t:'Sao kê kỳ 05/2027 đã sẵn sàng', b:'Tổng sao kê 10.000.000 đồng, hạn thanh toán 15/06/2027.', at:'31/05'}],
+    draft: null
+  };
+}
+let S = seed();
+const creditUsed = () => S.txns.filter(t => t.src==='credit' && t.st!=='rj').reduce((a,t)=>a+t.a,0) - S.stmt.paid - (S.stmt.pendingPay?0:0);
+const remaining = () => S.stmt.total - S.stmt.paid;
+const minLeft = () => Math.max(0, S.stmt.min - S.stmt.paid);
+
+/* ================= annotations (right panel) ================= */
+const ANN = {
+  home:{tags:['Tổng quan'], t:'Màn hình tổng quan thẻ 2in1', l:['Đặt số dư tài khoản thanh toán và hạn mức tín dụng khả dụng cạnh nhau để chủ thẻ thấy rõ hai nguồn tiền.','Thẻ sao kê luôn hiển thị số còn phải trả, số tối thiểu và hạn thanh toán.','Mọi chức năng của giải pháp đi ra từ đây (mục 3.8).']},
+  rules:{tags:['P1','Hình 3.2','C01'], t:'Thiết lập nguồn tiền ưu tiên theo kênh (Smart Switch)', l:['Mỗi kênh có quy tắc riêng: nguồn thứ nhất và cách xử lý khi số dư không đủ.','Mặc định an toàn: ưu tiên tài khoản thanh toán, từ chối khi thiếu tiền.','Quy tắc có số phiên bản; giao dịch luôn ghi lại phiên bản đã áp dụng.']},
+  ruleEdit:{tags:['P1','Hình 3.2','C01'], t:'Chỉnh quy tắc cho một kênh', l:['Chủ thẻ tự chọn nguồn thứ nhất và nguồn dự phòng.','Hệ quả của lựa chọn được giải thích ngay trên màn hình trước khi lưu.']},
+  ruleConfirm:{tags:['P1','Hình 3.2 (phải)','C01–C02'], t:'Xác nhận quy tắc trước khi lưu', l:['Nhắc rằng khoản chi từ hạn mức sẽ thành dư nợ phải trả theo sao kê.','Lưu thành phiên bản mới, chỉ áp dụng cho giao dịch phát sinh sau thời điểm lưu.','Chủ thẻ có thể đổi hoặc tắt bất kỳ lúc nào.']},
+  pos:{tags:['P1','Hình 3.3','C02–C03'], t:'Mô phỏng thanh toán tại điểm bán', l:['Không thêm bước xác nhận tại máy POS: hệ thống áp dụng quy tắc đã lưu.','Thông báo chỉ gửi sau khi cấp phép; nguồn thực tế được xác nhận khi quyết toán.','Thử với số tiền lớn hơn số dư 600.000 đồng để thấy hai kết quả khác nhau.']},
+  posResult:{tags:['P1','Hình 3.3','C02–C03'], t:'Kết quả tại điểm bán', l:['Nếu quy tắc không cho dùng tín dụng: giao dịch bị từ chối, nêu rõ lý do và cách xử lý.','Nếu quy tắc cho phép: toàn bộ khoản chi ghi vào hạn mức, không tách đôi giao dịch.']},
+  history:{tags:['P1','Hình 3.3 (phải)','C02'], t:'Lịch sử giao dịch có nhãn nguồn thực tế', l:['Mỗi giao dịch mang nhãn nguồn đã dùng và trạng thái: đang xử lý, đã ghi nhận hay bị từ chối.','Chủ thẻ phân biệt được khoản nào trừ vào tiền sẵn có, khoản nào tạo ra dư nợ.']},
+  txn:{tags:['P1','Hình 3.4 (trái)','C02, C05'], t:'Biên nhận giao dịch', l:['Nguồn thực tế đặt ngay dưới số tiền, kèm nguồn ưu tiên và phiên bản quy tắc đã áp dụng.','Khi chưa quyết toán, nguồn chỉ là dự kiến; nhãn chỉ chuyển thành “thực tế” khi hệ thống hạch toán xác nhận.','Từ đây có thể mở tra soát với mã tham chiếu sẵn.']},
+  stmt:{tags:['P1','Mục 1.3'], t:'Sao kê kỳ', l:['Tách rõ tổng sao kê, số tối thiểu, số đã trả và số còn lại.','Ngày đến hạn là 15 ngày sau ngày lập sao kê; khoản trả phải được ghi nhận trước 17:00 ngày đến hạn.']},
+  pay:{tags:['P1','Hình 3.4 (phải)','C04'], t:'Chọn mức thanh toán – ba lựa chọn ngang hàng', l:['Không lựa chọn nào được chọn sẵn; nút tiếp tục chỉ mở khi chủ thẻ tự chọn.','Ngay khi chọn, màn hình hiện phần dư còn lại và lãi ước tính nếu giữ 30 ngày.','Không ép trả nhiều hơn: tôn trọng dòng tiền của chủ thẻ (Guttman-Kenney và cộng sự, 2025).']},
+  review:{tags:['P1','Hình 3.5 (trái)','C04'], t:'Xem lại trước khi xác nhận', l:['Nhắc lại số trả, dư nợ còn lại, nguồn trả và quy tắc tính lãi.','Trả tối thiểu đúng hạn không đồng nghĩa miễn lãi.']},
+  pending:{tags:['P1','Hình H.3 (trái)','C05'], t:'Lệnh đã tiếp nhận, đang xử lý', l:['Mỗi lệnh có mã tham chiếu duy nhất; bấm lại không tạo lệnh thứ hai.','Dư nợ chỉ giảm khi khoản thanh toán được hạch toán.']},
+  receipt:{tags:['P1','Hình 3.5 (phải)','C04'], t:'Biên nhận thanh toán đã hạch toán', l:['Chỉ hiển thị “đã hạch toán” khi hệ thống chịu trách nhiệm xác nhận.','Lịch thanh toán cập nhật theo số tiền vừa ghi nhận.']},
+  schedule:{tags:['P1','Hình H.1 (trái)','C04, C09'], t:'Lịch thanh toán theo số còn phải trả', l:['Tách hạn thanh toán, tối thiểu còn phải trả và dư nợ còn lại.','Khi đã trả đủ tối thiểu, màn hình vẫn nói rõ phần còn lại có thể chịu lãi.']},
+  remind:{tags:['P1','Hình H.1 (phải)','C09'], t:'Tùy chọn nhắc thanh toán', l:['Chủ thẻ tự chọn thời điểm và nơi nhận; mặc định ẩn số tiền trên màn hình khóa.','Nhắc lịch không tạo lệnh trích tiền; trích nợ tự động là lựa chọn riêng có phí riêng.']},
+  cashback:{tags:['P3','Hình H.2 (trái)','C06–C08'], t:'Mô phỏng hoàn tiền theo cơ cấu giao dịch', l:['Cùng 800.000 đồng, mức hoàn có thể là 6,25%, 12,5% hoặc 20% (Hình 1.1).','Hiển thị cả tỷ lệ danh nghĩa, trần đang áp dụng và tỷ lệ thực tế.','Kết quả là ước tính; số chính thức theo giao dịch đã quyết toán và mã ngành hàng.']},
+  netvalue:{tags:['P3','Hình H.2 (phải)','C06–C08'], t:'Phiếu giá trị ròng', l:['Đặt tiền hoàn, phí và lãi trên cùng một phiếu.','Chuyển giữa góc nhìn một kỳ và cả năm: một kỳ dương 50.000 đồng, cả năm có thể âm 58.900 đồng (Bảng 1.8).','Chỉ áp dụng cho danh mục đã đối soát được phí và tiền hoàn.']},
+  support:{tags:['P1','Hình H.3 (phải)','C05'], t:'Hỗ trợ và tra soát giao dịch', l:['Hồ sơ gắn sẵn mã giao dịch và mã nguyên nhân, giảm công đối chiếu.','Phản hồi gửi về hộp thư trong ứng dụng.']},
+  caseDone:{tags:['P1','Hình H.3 (phải)','C05'], t:'Hồ sơ tra soát đã tiếp nhận', l:['Mã hồ sơ dùng chung giữa ứng dụng và tổng đài.','Trạng thái hồ sơ cập nhật trong hộp thư.']},
+  policy:{tags:['P2','Mục 3.1'], t:'Phiếu tóm tắt quyền lợi và chi phí', l:['Một phiếu thay cho việc tự đối chiếu ba tài liệu.','Mọi con số gắn với một mã chính sách và ngày hiệu lực, dùng chung cho ứng dụng và tổng đài.']},
+  inbox:{tags:['Hộp thư'], t:'Hộp thư trong ứng dụng', l:['Tập trung thông báo cấp phép, quyết toán, nhắc lịch và phản hồi tra soát.']}
+};
+const FLOW = [
+  ['home','Tổng quan thẻ'],['rules','Thiết lập nguồn tiền'],['pos','Thử thanh toán tại cửa hàng'],['history','Lịch sử và biên nhận'],
+  ['stmt','Sao kê kỳ'],['pay','Chọn mức thanh toán'],['schedule','Lịch thanh toán và nhắc'],['cashback','Mô phỏng hoàn tiền'],
+  ['netvalue','Phiếu giá trị ròng'],['support','Hỗ trợ tra soát'],['policy','Quyền lợi và chi phí'],['inbox','Hộp thư']
+];
+
+/* ================= navigation ================= */
+let stack = [{s:'home', p:{}}];
+const cur = () => stack[stack.length-1];
+function go(s, p){ stack.push({s:s, p:p||{}}); render(); }
+function back(){ if(stack.length>1){ stack.pop(); render(); } }
+function home(){ stack=[{s:'home',p:{}}]; render(); }
+function jump(s){ stack=[{s:'home',p:{}}]; if(s!=='home') stack.push({s:s,p:{}}); render(); }
+
+/* ================= building blocks ================= */
+const row = (icon, lbl, val, cls, opts) => {
+  opts = opts||{};
+  return '<div class="row'+(opts.act?' tap':'')+'"'+(opts.act?' data-act="'+opts.act+'"':'')+'><div class="ico'+(opts.ic?' '+opts.ic:'')+'">'+ic(icon)+'</div><div class="grow"><div class="lbl">'+lbl+'</div><div class="val '+(cls||'')+'">'+val+'</div></div>'+(opts.act?'<span class="chev">'+ic('chev',18)+'</span>':'')+'</div>';
+};
+const chip = (icon, text, cls) => '<div class="chip '+(cls||'')+'">'+ic(icon,20)+'<span>'+text+'</span></div>';
+const note = (text, cls) => '<div class="note '+(cls||'')+'">'+ic(cls==='warn'||cls==='err'?'alert':'info',18)+'<div>'+text+'</div></div>';
+const srcBadge = t => t.st==='rj' ? '<span class="badge rj">Từ chối</span>' : (t.src==='credit' ? '<span class="badge cr">'+ic('card',12)+'Tín dụng</span>' : '<span class="badge ac">'+ic('wallet',12)+'Tài khoản</span>');
+const stBadge = t => t.st==='pd' ? '<span class="badge pd">Đang xử lý</span>' : (t.st==='ok' ? '<span class="badge ok">Đã ghi nhận</span>' : '');
+
+/* ================= screens ================= */
+const SCREENS = {
+home(){
+  const used = creditUsed();
+  return {title:'Xin chào, Minh', sub:'Thẻ 2in1 của bạn', body:
+    '<div class="card"><div class="cs"></div><div class="c1">cake<i></i></div><div class="c2">2IN1 · STANDARD</div><div class="c3">•••• 2027</div><div class="c4">Visa</div></div>'+
+    '<div class="tiles"><div class="tile"><div class="lbl">'+ic('wallet',14)+'Tài khoản thanh toán</div><div class="v mono">'+f(S.acct)+' đ</div></div>'+
+    '<div class="tile"><div class="lbl">'+ic('card',14)+'Hạn mức khả dụng</div><div class="v mono">'+f(S.limit-used)+' đ</div></div></div>'+
+    '<div class="stmt" data-act="go:stmt"><div class="ico y">'+ic('file')+'</div><div class="grow"><div class="lbl">Sao kê 05/2027 · hạn '+S.stmt.due+'</div><div class="val sm mono">Còn phải trả '+f(remaining())+' đ</div><div class="small">Tối thiểu còn phải trả: '+f(minLeft())+' đ</div></div><span class="chev">'+ic('chev',18)+'</span></div>'+
+    '<div class="sec">Chức năng</div><div class="grid">'+
+      [['rules','swap','Nguồn tiền'],['pos','store','Thử thanh toán'],['history','history','Lịch sử'],['pay','coins','Trả sao kê'],
+       ['schedule','cal','Lịch & nhắc'],['cashback','gift','Hoàn tiền'],['support','msg','Tra soát'],['policy','doc2','Quyền lợi & phí']]
+       .map(x=>'<button class="gi" data-act="go:'+x[0]+'"><span class="ico">'+ic(x[1],22)+'</span>'+x[2]+'</button>').join('')+
+    '</div>'+
+    '<div class="sec">Gần đây</div>'+S.txns.slice().reverse().slice(0,3).map(txnRow).join('')+
+    '<button class="btn2" style="width:100%;margin-top:12px" data-act="go:inbox">'+ic('inbox',18)+' Hộp thư ('+S.inbox.length+')</button>',
+    cta:{label:'Thanh toán sao kê', act:'go:pay'}};
+},
+rules(){
+  return {title:'Nguồn tiền ưu tiên', sub:'Thiết lập theo từng kênh', body:
+    chip('swap','Smart Switch · chọn nguồn cho từng kênh')+
+    Object.keys(CH).map(k=>{ const r=S.rules[k];
+      return '<div class="row tap" data-act="edit:'+k+'"><div class="ico">'+ic(CH[k].i)+'</div><div class="grow"><div class="lbl">'+CH[k].n+' <span class="ver">v'+r.v+'</span></div><div class="val sm">'+SRC[r.primary]+'</div><div class="small">Khi số dư không đủ: '+(r.primary==='credit'?'dùng hạn mức tín dụng':(r.fallback==='reject'?'từ chối giao dịch':'chuyển sang hạn mức tín dụng'))+'</div></div><span class="chev">'+ic('chev',18)+'</span></div>';}).join('')+
+    note('Áp dụng cho giao dịch mới sau khi lưu. Mỗi giao dịch ghi lại phiên bản quy tắc đã dùng để đối chiếu khi cần.')+
+    '<div class="sec">Lịch sử thay đổi</div>'+S.ruleLog.slice().reverse().map(x=>'<div class="kv"><span>'+CH[x.ch].s+' · v'+x.v+'<br><span class="small">'+x.at+'</span></span><span>'+x.text+'</span></div>').join(''),
+    cta:{label:'Chỉnh quy tắc kênh POS', act:'edit:pos'}};
+},
+ruleEdit(p){
+  const ch=p.ch; if(!S.draft || S.draft.ch!==ch){ const r=S.rules[ch]; S.draft={ch:ch, primary:r.primary, fallback:r.fallback}; }
+  const dr=S.draft;
+  const o=(grp,val,icon,t1,t2)=>'<button class="opt'+(dr[grp]===val?' sel':'')+'" data-act="set:'+grp+':'+val+'"><span class="ico">'+ic(icon)+'</span><span class="grow"><span class="val sm" style="display:block">'+t1+'</span><span class="small">'+t2+'</span></span><span class="radio"></span></button>';
+  let body = chip(CH[ch].i, 'Thiết lập cho '+CH[ch].n.toLowerCase())+
+    '<div class="sec">Nguồn thứ nhất</div>'+
+    o('primary','acct','wallet','Tài khoản thanh toán','Trừ vào tiền sẵn có của bạn')+
+    o('primary','credit','card','Hạn mức tín dụng','Tạo dư nợ, trả theo sao kê');
+  if(dr.primary==='acct'){
+    body += '<div class="sec">Khi số dư không đủ</div>'+
+      o('fallback','reject','xc','Từ chối giao dịch','Không phát sinh nợ ngoài ý muốn')+
+      o('fallback','credit','swap','Dùng hạn mức tín dụng','Toàn bộ khoản chi ghi vào hạn mức');
+  }
+  const risky = dr.primary==='credit' || dr.fallback==='credit';
+  body += risky ? note('Khoản chi từ hạn mức sẽ phát sinh dư nợ phải trả theo sao kê; phần không trả hết chịu lãi 48%/năm tính từ ngày giao dịch.','warn') : note('Giao dịch chỉ dùng tiền sẵn có. Bạn có thể nạp thêm tiền và thực hiện lại khi số dư không đủ.');
+  return {title:'Chỉnh quy tắc', sub:CH[ch].n, body:body, cta:{label:'Tiếp tục', act:'ruleConfirm'}};
+},
+ruleConfirm(){
+  const dr=S.draft, ch=dr.ch;
+  const fb = dr.primary==='credit' ? 'Không áp dụng' : (dr.fallback==='credit'?'Hạn mức tín dụng':'Từ chối giao dịch');
+  return {title:'Xác nhận quy tắc', sub: (dr.primary==='credit'||dr.fallback==='credit')?'Cho phép dùng tín dụng':'Chỉ dùng tiền sẵn có', body:
+    chip('swap', dr.primary==='credit'?'Nguồn thứ nhất là tín dụng':'Khi nguồn ưu tiên thiếu tiền', (dr.primary==='credit'||dr.fallback==='credit')?'warn':'')+
+    row(CH[ch].i,'Kênh áp dụng',CH[ch].s)+
+    row('wallet','Nguồn thứ nhất',SRC[dr.primary])+
+    row('card','Nguồn dự phòng',fb, fb==='Hạn mức tín dụng'?'m':'')+
+    row('shield','Quyền của bạn','Đổi hoặc tắt bất kỳ lúc nào')+
+    note('Quy tắc được lưu thành phiên bản v'+(S.rules[ch].v+1)+' và chỉ áp dụng cho giao dịch mới. '+((dr.primary==='credit'||dr.fallback==='credit')?'Khoản chi từ hạn mức sẽ phát sinh dư nợ phải trả theo sao kê.':'')),
+    cta:{label:'Xác nhận và lưu', act:'saveRule'}};
+},
+pos(p){
+  const amt = S.posAmt||800000, ch = S.posCh||'pos', r=S.rules[ch];
+  return {title:'Thử thanh toán', sub:'Mô phỏng một giao dịch', body:
+    chip('store','Cửa hàng minh họa · quẹt thẻ')+
+    '<div class="sec">Kênh</div><div class="pills">'+Object.keys(CH).map(k=>'<button class="pill'+(k===ch?' on':'')+'" data-act="posch:'+k+'">'+({pos:'Tại cửa hàng',online:'Trực tuyến',wallet:'Ví điện tử'})[k]+'</button>').join('')+'</div>'+
+    '<div class="sec">Số tiền</div><div class="amount"><input id="posAmt" inputmode="numeric" value="'+f(amt)+'"><span>đồng</span></div>'+
+    '<div class="pills">'+[150000,500000,800000,1500000].map(v=>'<button class="pill'+(v===amt?' on':'')+'" data-act="posamt:'+v+'">'+f(v)+'</button>').join('')+'</div>'+
+    row('wallet','Số dư tài khoản thanh toán',d(S.acct))+
+    row('swap','Quy tắc đang áp dụng (v'+r.v+')', SRC[r.primary]+(r.primary==='acct'?(r.fallback==='reject'?' · từ chối khi thiếu':' · dự phòng tín dụng'):''), 'sm', {act:'edit:'+ch})+
+    note('Tại máy POS không có bước xác nhận thêm: hệ thống áp dụng quy tắc bạn đã lưu và gửi thông báo sau khi cấp phép.'),
+    cta:{label:'Thanh toán '+d(amt), act:'doPos'}};
+},
+posResult(p){
+  const t=S.txns.find(x=>x.id===p.id);
+  return t.st==='rj' ? rejectView(t) : SCREENS.txn({id:t.id});
+},
+history(){
+  return {title:'Lịch sử giao dịch', sub:'Nguồn thực tế từng giao dịch', body:
+    '<div class="pills"><span class="badge cr">'+ic('card',12)+'Tín dụng</span><span class="badge ac">'+ic('wallet',12)+'Tài khoản</span><span class="badge pd">Đang xử lý</span><span class="badge ok">Đã ghi nhận</span></div>'+
+    S.txns.slice().reverse().map(txnRow).join('')+
+    note('Giao dịch đang xử lý mới có kết quả cấp phép; nguồn và số tiền cuối cùng được xác nhận khi giao dịch được quyết toán.'),
+    cta:null};
+},
+txn(p){
+  const t=S.txns.find(x=>x.id===p.id);
+  if(t.st==='rj') return rejectView(t);
+  const pend = t.st==='pd';
+  const ruleTxt = t.pref!==t.src ? 'Dự phòng tín dụng tại '+({pos:'POS',online:'kênh trực tuyến',wallet:'ví điện tử'})[t.ch] : 'Nguồn thứ nhất của kênh';
+  return {title:'Chi tiết giao dịch', sub:'<b>'+f(t.a)+'</b> đồng', body:
+    chip('card', (pend?'Nguồn dự kiến: ':'Nguồn thực tế: ')+SRC[t.src], (pend?'warn':'')+' caps')+
+    (pend? row('load','Trạng thái','Đang xử lý – đã cấp phép','',{ic:'y'}) : row('okc','Trạng thái','Đã ghi nhận','g',{ic:'g'}))+
+    row('wallet','Nguồn ưu tiên',SRC[t.pref])+
+    row('swap','Quy tắc áp dụng',ruleTxt+' <span class="ver">'+esc(t.rv)+'</span>','sm')+
+    row('hash','Mã tham chiếu',t.id+' · '+esc(t.m))+
+    note(pend?'Nguồn và số tiền sẽ được xác nhận khi giao dịch được quyết toán; nhãn “thực tế” chỉ hiển thị sau bước này.':(t.src==='credit'?'Giao dịch dùng nguồn tín dụng theo quy tắc đã xác nhận; khoản này sẽ có trong sao kê kỳ tới.':'Giao dịch được trừ vào tài khoản thanh toán, không phát sinh dư nợ.'))+
+    (pend?'<div class="sim">Điều khiển mô phỏng: <button data-act="settle:'+t.id+'">Mô phỏng quyết toán</button></div>':'')+
+    '<button class="btn2" style="width:100%;margin-top:12px" data-act="go:rules">'+ic('swap',18)+' Xem thiết lập nguồn tiền</button>'+
+    '<button class="btn2" style="width:100%;margin-top:10px" data-act="case:'+t.id+'">'+ic('msg',18)+' Yêu cầu tra soát giao dịch này</button>',
+    cta:{label:'Xem lịch thanh toán', act:'go:schedule'}};
+},
+stmt(){
+  const inS=S.txns.filter(t=>t.inStmt);
+  return {title:'Sao kê', sub:S.stmt.period, body:
+    chip('file','Tổng sao kê '+d(S.stmt.total))+
+    row('cal','Ngày lập sao kê · hạn thanh toán',S.stmt.date+' · '+S.stmt.due)+
+    row('wallet','Tối thiểu theo sao kê',d(S.stmt.min))+
+    row('okc','Đã thanh toán',d(S.stmt.paid), S.stmt.paid?'g':'', {ic:S.stmt.paid?'g':''})+
+    row('coins','Còn phải trả',d(remaining()),'m')+
+    '<div class="sec">Giao dịch trong kỳ</div>'+inS.map(txnRow).join('')+
+    note('Khoản thanh toán phải được ghi nhận trước 17:00 ngày đến hạn. Phần dư nợ không trả hết tiếp tục chịu lãi từ ngày phát sinh giao dịch.'),
+    cta:{label: remaining()>0?'Thanh toán sao kê':'Đã thanh toán đủ', act:'go:pay', disabled: remaining()<=0 || !!S.stmt.pendingPay}};
+},
+pay(){
+  const rem=remaining(), ml=minLeft();
+  if(S.stmt.pendingPay){ return SCREENS.pending({id:S.stmt.pendingPay.id, blocked:true}); }
+  const sel=S.paySel, other=S.payOther||'';
+  const amt = sel==='min'?ml : sel==='full'?rem : sel==='other'?(parseInt(String(other).replace(/\D/g,''))||0) : 0;
+  const o=(k,icon,t1,t2)=>'<button class="opt'+(sel===k?' sel':'')+'" data-act="paysel:'+k+'"><span class="ico">'+ic(icon)+'</span><span class="grow"><span class="lbl" style="display:block">'+t1+'</span>'+(t2?'<span class="val">'+t2+'</span>':'')+'</span><span class="radio"></span></button>';
+  let body =
+    o('min','wallet', ml>0?'Tối thiểu theo sao kê':'Tối thiểu (đã trả đủ)', d(ml))+
+    o('other','file','Nhập số tiền khác','')+
+    (sel==='other'?'<div class="amount" style="margin:-2px 0 10px"><input id="payOther" inputmode="numeric" placeholder="Nhập số tiền" value="'+(other?f(parseInt(String(other).replace(/\D/g,''))||0):'')+'"><span>đồng</span></div>':'')+
+    o('full','coins','Toàn bộ số còn phải trả', d(rem));
+  if(sel && amt>0){
+    const after=Math.max(0, rem-Math.min(amt,rem));
+    const intr=Math.round(after*APR*30/365);
+    body += '<div class="after"><div class="line"><span>Bạn trả</span><b class="mono">'+d(Math.min(amt,rem))+'</b></div><div class="line"><span>Dư nợ còn lại sau khi trả</span><b class="mono" style="color:#8B1FA9">'+d(after)+'</b></div><div class="line"><span>Lãi ước tính (30 ngày)</span><b class="mono">'+(after?'≈ '+d(intr):'0 đồng')+'</b></div></div>';
+    if(amt<ml) body += note('Số tiền thấp hơn mức tối thiểu còn thiếu '+d(ml-amt)+'. Nếu không bổ sung trước 17:00 ngày '+S.stmt.due+', bạn có thể chịu phí chậm thanh toán 5% dư nợ chưa thanh toán, tối thiểu 150.000 đồng.','err');
+    else if(after>0) body += note('Trả tối thiểu đúng hạn không đồng nghĩa miễn lãi. Lãi ước tính theo lãi suất 48%/năm, lãi đơn, giả định số dư không đổi; số chính thức theo sao kê kỳ sau.','warn');
+    else body += note('Bạn trả hết dư nợ của kỳ này nên không phát sinh lãi cho các giao dịch trong kỳ.');
+  } else {
+    body += note('Hãy chọn một mức thanh toán. Ba lựa chọn được hiển thị ngang hàng; ứng dụng không chọn sẵn thay bạn.');
+  }
+  return {title:'Thanh toán sao kê', sub:'Còn phải trả: <b>'+f(rem)+'</b> đồng', body:body,
+    cta:{label:'Tiếp tục và xem xác nhận', act:'payReview', disabled: !(sel && amt>0)}};
+},
+review(){
+  const amt=S.payAmt, rem=remaining(), after=Math.max(0, rem-amt);
+  return {title:'Xem lại thanh toán', sub:'Trả <b>'+f(amt)+'</b> đồng', body:
+    chip('file','Sao kê '+d(S.stmt.total))+
+    row('coins','Dư nợ còn lại sau khi trả',d(after),'m')+
+    row('wallet','Nguồn trả','Tài khoản thanh toán · số dư '+f(S.acct)+' đ','sm')+
+    row('pct','Tiền lãi', after?'≈ '+d(Math.round(after*APR*30/365))+' nếu giữ 30 ngày':'Không phát sinh cho kỳ này','sm')+
+    (amt>S.acct? note('Số dư tài khoản thanh toán không đủ cho lệnh này. Trong mô phỏng, lệnh vẫn được tạo để minh họa luồng xử lý.','warn') : '')+
+    note(after? 'Trả tối thiểu đúng hạn vẫn có thể phát sinh lãi trên phần dư nợ còn lại.':'Sau khi hạch toán, dư nợ của kỳ này về 0.'),
+    cta:{label:'Xác nhận thanh toán', act:'payConfirm'}};
+},
+pending(p){
+  const pay=S.payments.find(x=>x.id===p.id);
+  return {title:'Trạng thái thanh toán', sub:'Đang xử lý', body:
+    (p.blocked? note('Bạn đang có một lệnh chưa hạch toán. Hãy theo dõi lệnh hiện tại trước khi tạo lệnh mới, để tránh ghi nợ hai lần.','warn'):'')+
+    chip('load','Đã tiếp nhận lệnh','warn')+
+    row('coins','Số tiền yêu cầu',d(pay.a))+
+    row('hash','Tham chiếu',pay.id)+
+    row('file','Sao kê','Chờ cập nhật')+
+    note('Theo dõi lệnh hiện tại trước khi thực hiện thanh toán mới. Bấm lại nút xác nhận không tạo thêm lệnh.')+
+    '<div class="sim">Điều khiển mô phỏng: <button data-act="post:'+pay.id+'">Mô phỏng hạch toán</button></div>',
+    cta:{label:'Theo dõi lệnh', act:'toast:Lệnh '+pay.id+' đang được xử lý'}};
+},
+receipt(p){
+  const pay=S.payments.find(x=>x.id===p.id);
+  return {title:'Biên nhận', sub:'Đã ghi nhận', body:
+    chip('okc','Thanh toán '+d(pay.a),'ok')+
+    row('shield','Trạng thái','Đã hạch toán','g',{ic:'g'})+
+    row('coins','Còn lại theo sao kê',d(remaining()))+
+    row('hash','Mã tham chiếu',pay.id)+
+    note('Lịch thanh toán đã cập nhật theo số tiền vừa ghi nhận.'),
+    cta:{label:'Mở lịch thanh toán', act:'go:schedule'}};
+},
+schedule(){
+  const ml=minLeft(), rem=remaining();
+  return {title:'Lịch thanh toán', sub:'Hạn ngày 15 tháng 6', body:
+    chip('cal','Kỳ sao kê minh họa')+
+    row('cal','Hạn thanh toán',S.stmt.due)+
+    row('coins','Dư nợ còn lại',d(rem))+
+    row(ml?'wallet':'okc','Tối thiểu còn phải trả',d(ml), ml?'':'g', {ic:ml?'':'g'})+
+    row('bell','Nhắc thanh toán', S.remind.on?('Bật · '+S.remind.hour+', trước hạn '+S.remind.when+' ngày'):'Chưa bật','sm',{act:'go:remind'})+
+    note(rem===0?'Bạn đã trả hết dư nợ của kỳ này.':(ml===0?'Bạn đã trả đủ tối thiểu của kỳ này. Số dư còn lại vẫn có thể chịu lãi.':'Bạn chưa trả đủ tối thiểu. Hãy thanh toán trước 17:00 ngày đến hạn để tránh phí chậm thanh toán.'), ml? 'warn':''),
+    cta:{label:'Thiết lập nhắc lịch', act:'go:remind'}};
+},
+remind(){
+  const r=S.remind;
+  const pill=(grp,val,txt)=>'<button class="pill'+(r[grp]===val?' on':'')+'" data-act="rem:'+grp+':'+val+'">'+txt+'</button>';
+  const day = {'3':'12/06','1':'14/06','0':'15/06'}[r.when];
+  return {title:'Nhắc thanh toán', sub:'Trước hạn '+r.when+' ngày', body:
+    chip('bell','Tùy chọn nhắc lịch')+
+    '<div class="sec">Nhắc trước hạn</div><div class="pills">'+pill('when','3','3 ngày')+pill('when','1','1 ngày')+pill('when','0','Đúng ngày')+'</div>'+
+    '<div class="sec">Giờ nhắc</div><div class="pills">'+pill('hour','09:00','09:00')+pill('hour','12:00','12:00')+pill('hour','20:00','20:00')+'</div>'+
+    row('clock','Thời điểm',r.hour.slice(0,2)+' giờ ngày '+day)+
+    '<div class="sec">Nơi nhận</div><div class="pills">'+pill('where','inbox','Hộp thư ứng dụng')+pill('where','push','Thông báo đẩy')+'</div>'+
+    '<div class="row tap" data-act="remhide"><div class="ico">'+ic('eyeoff')+'</div><div class="grow"><div class="lbl">Màn hình khóa</div><div class="val sm">'+(r.hide?'Ẩn số tiền và dư nợ':'Hiện số tiền')+'</div></div><span class="switch'+(r.hide?' on':'')+'"></span></div>'+
+    note('Nhắc lịch không tạo lệnh trích tiền từ tài khoản. Trích nợ tự động là lựa chọn riêng: trả tối thiểu miễn phí, trả toàn bộ dư nợ đến hạn 10.000 đồng, trích không thành công 10.000 đồng/lần/kỳ.'),
+    cta:{label:'Lưu tùy chọn', act:'saveRemind'}};
+},
+cashback(){
+  const sc={ '1x800':[1,800000], '2x400':[2,400000], '4x200':[4,200000] };
+  let n,a;
+  if(S.cb.mode==='custom'){ n=S.cb.n||3; a=S.cb.a||300000; } else { n=sc[S.cb.mode][0]; a=sc[S.cb.mode][1]; }
+  const r=cashbackCalc(n,a);
+  const pill=(k,t)=>'<button class="pill'+(S.cb.mode===k?' on':'')+'" data-act="cb:'+k+'">'+t+'</button>';
+  return {title:'Mô phỏng hoàn tiền', sub:'Giả sử chi <b>'+f(n*a)+'</b> đồng', body:
+    chip('gift', n===1?'Một giao dịch đủ điều kiện':n+' giao dịch đủ điều kiện')+
+    '<div class="pills">'+pill('1x800','1 × 800.000')+pill('2x400','2 × 400.000')+pill('4x200','4 × 200.000')+pill('custom','Tự nhập')+'</div>'+
+    (S.cb.mode==='custom'?'<div class="sec">Số giao dịch: '+n+' · giá trị mỗi giao dịch: '+f(a)+' đồng</div><input type="range" min="1" max="10" value="'+n+'" data-in="cbn" style="width:100%"><input type="range" min="50000" max="990000" step="10000" value="'+a+'" data-in="cba" style="width:100%;margin-top:6px">':'')+
+    row('pct','Tỷ lệ danh nghĩa','20% → '+d(n*a*0.2))+
+    row('gauge','Trần đang áp dụng', r.capTxt,'sm')+
+    row('gift','Ước tính được hoàn',d(r.cb),'m')+
+    row('trend','Tỷ lệ hoàn thực tế', (r.cb/(n*a)*100).toLocaleString('vi-VN',{maximumFractionDigits:2})+'%', r.cb/(n*a)<0.2?'':'g', {ic:r.cb/(n*a)<0.2?'':'g'})+
+    note('Giả định cùng một danh mục hợp lệ, cùng kỳ sao kê và còn đủ trần kỳ 1 triệu đồng. Trần: 10.000 đồng/giao dịch dưới 200.000 đồng; 50.000 đồng/giao dịch từ 200.000 đến dưới 1 triệu đồng; 200.000 đồng/danh mục/kỳ.'),
+    cta:{label:'Xem phiếu giá trị ròng', act:'go:netvalue'}};
+},
+netvalue(){
+  const sc={ '1x800':[1,800000], '2x400':[2,400000], '4x200':[4,200000] };
+  let n,a; if(S.cb.mode==='custom'){ n=S.cb.n||3; a=S.cb.a||300000; } else { n=sc[S.cb.mode][0]; a=sc[S.cb.mode][1]; }
+  const cb=cashbackCalc(n,a).cb, fee=658900, yr=S.nv.view==='nam';
+  const inc = yr? cb*12 : cb, cost = yr? fee : (S.nv.fee? fee:0), net=inc-cost;
+  return {title:'Phiếu giá trị ròng', sub: yr?'Giá trị cả năm':'Giá trị trong kỳ', body:
+    '<div class="seg"><button class="'+(yr?'':'on')+'" data-act="nv:ky">Một kỳ</button><button class="'+(yr?'on':'')+'" data-act="nv:nam">Cả năm</button></div>'+
+    chip('sigma','Kịch bản: '+n+' × '+f(a)+' đ mỗi tháng')+
+    row('gift', yr?'Hoàn tiền 12 kỳ':'Hoàn tiền ghi nhận', d(inc))+
+    row('pct', yr?'Phí thường niên (gồm VAT)':'Phí và lãi trong kỳ', d(cost))+
+    row('trend', yr?'Giá trị ròng cả năm':'Giá trị ròng trong kỳ', (net>=0?'+':'−')+d(Math.abs(net)), net>=0?'g':'r', {ic:net>=0?'g':'r'})+
+    (yr?'':'<div class="row tap" data-act="nvfee"><div class="ico">'+ic('cal')+'</div><div class="grow"><div class="lbl">Kỳ này có thu phí thường niên?</div><div class="val sm">'+(S.nv.fee?'Có – 658.900 đồng':'Không')+'</div></div><span class="switch'+(S.nv.fee?' on':'')+'"></span></div>')+
+    note(yr? 'Chi tiêu 9,6 triệu đồng/năm thấp hơn ngưỡng hoàn phí 150 triệu đồng nên phí thường niên được tính đủ. Giả định trả đủ, đúng hạn và không dùng thẻ vật lý (Bảng 1.8).' : 'Phí thường niên chỉ xuất hiện ở kỳ được ghi nhận. Phiếu chỉ áp dụng cho danh mục đã đối soát được phí và tiền hoàn đến giao dịch gốc.'),
+    cta:{label:'Xem điều kiện áp dụng', act:'go:policy'}};
+},
+support(p){
+  const sel = S.caseTxn || (S.txns.slice().reverse()[0]||{}).id;
+  const reasons=[['src','Nguồn tiền không đúng như quy tắc'],['pay','Thanh toán chưa được ghi nhận'],['cb','Tiền hoàn chưa đúng']];
+  const rs=S.caseReason||'';
+  return {title:'Hỗ trợ giao dịch', sub:'Tạo yêu cầu tra soát', body:
+    chip('msg','Chọn giao dịch và lý do')+
+    '<div class="sec">Giao dịch liên quan</div>'+
+    S.txns.slice().reverse().slice(0,4).map(t=>'<button class="opt'+(t.id===sel?' sel':'')+'" data-act="casetxn:'+t.id+'"><span class="grow"><span class="val sm" style="display:block">'+esc(t.m)+' · '+f(t.a)+' đ</span><span class="small">'+t.id+' · '+(t.st==='rj'?'Từ chối':SRC[t.src])+'</span></span><span class="radio"></span></button>').join('')+
+    '<div class="sec">Lý do</div><div class="pills">'+reasons.map(r=>'<button class="pill'+(rs===r[0]?' on':'')+'" data-act="casers:'+r[0]+'">'+r[1]+'</button>').join('')+'</div>'+
+    (S.cases.length?'<div class="sec">Hồ sơ của bạn</div>'+S.cases.slice().reverse().map(c=>'<div class="kv"><span>'+c.id+' · '+c.txn+'</span><span style="color:#15803D">Đã tiếp nhận</span></div>').join(''):'')+
+    note('Hồ sơ tự gắn mã giao dịch, phiên bản quy tắc và nguồn thực tế, giúp bộ phận hỗ trợ đối chiếu nhanh hơn.'),
+    cta:{label:'Gửi yêu cầu tra soát', act:'sendCase', disabled: !rs}};
+},
+caseDone(p){
+  const c=S.cases.find(x=>x.id===p.id);
+  return {title:'Hỗ trợ giao dịch', sub:'Tra cứu yêu cầu', body:
+    chip('msg','Mã hồ sơ '+c.id)+
+    row('hash','Giao dịch liên quan',c.txn)+
+    row('file','Nội dung',c.reason)+
+    row('okc','Trạng thái','Đã tiếp nhận tra soát','g',{ic:'g'})+
+    note('Phản hồi sẽ được gửi đến hộp thư trong ứng dụng.'),
+    cta:{label:'Mở hộp thư', act:'go:inbox'}};
+},
+policy(){
+  const kv=(a,b)=>'<div class="kv"><span>'+a+'</span><span>'+b+'</span></div>';
+  return {title:'Quyền lợi và chi phí', sub:'Phiếu tóm tắt gói Standard', body:
+    chip('doc2','Biểu phí hiệu lực 10/11/2026')+
+    '<div class="sec">Chi phí</div>'+
+    kv('Lãi suất giao dịch mua sắm','48%/năm')+kv('Phí thường niên','599.000 đồng<br><span class="small">hoàn khi chi tiêu hợp lệ từ 150 triệu đồng/năm</span>')+
+    kv('Phí chậm thanh toán','5% dư nợ chưa thanh toán, tối thiểu 150.000 đồng')+kv('Phí phát hành thẻ vật lý','150.000 đồng')+
+    kv('Trích nợ tự động','Tối thiểu: miễn phí<br>Toàn bộ dư nợ đến hạn: 10.000 đồng<br>Trích không thành công: 10.000 đồng/lần/kỳ')+kv('Thay đổi ngày sao kê','50.000 đồng/lần')+
+    '<div class="sec">Quyền lợi</div>'+
+    kv('Hoàn tiền','20% ở năm danh mục; tối đa 200.000 đồng/danh mục/kỳ; tối đa 1 triệu đồng/kỳ khi chi tiêu hợp lệ từ 5 triệu đồng')+kv('Miễn lãi','Tối đa 45 ngày')+kv('Mã ngành không tính ngưỡng hoàn phí','4900, 4111, 5541')+
+    note('Các mức phí chưa gồm VAT. Ứng dụng và tổng đài cùng dùng một phiên bản biểu phí; khi biểu phí thay đổi, phiếu ghi rõ phiên bản mới và ngày hiệu lực.')+
+    '<div class="sec">Tài liệu gốc</div><div class="small ref" style="line-height:1.8">Thể lệ hoàn tiền · Hướng dẫn thẻ tín dụng · Biểu phí thẻ Cake 2in1 (Cake by VPBank, n.d.-a, n.d.-b, 2026)</div>',
+    cta:{label:'Về trang chủ', act:'home'}};
+},
+inbox(){
+  return {title:'Hộp thư', sub:S.inbox.length+' thông báo', body:
+    chip('inbox','Thông báo trong ứng dụng')+
+    S.inbox.slice().reverse().map(m=>'<div class="row"><div class="ico">'+ic('bell')+'</div><div class="grow"><div class="val sm">'+esc(m.t)+'</div><div class="small">'+esc(m.b)+'</div></div><span class="small">'+m.at+'</span></div>').join('')+
+    note('Thông báo có thể ẩn số tiền trên màn hình khóa theo tùy chọn của bạn.'),
+    cta:{label:'Về trang chủ', act:'home'}};
+}
+};
+
+function rejectView(t){
+  return {title:'Giao dịch tại cửa hàng', sub:'<b>'+f(t.a)+'</b> đồng', body:
+    chip('xc','Giao dịch đã từ chối','err')+
+    row('wallet','Nguồn ưu tiên',SRC[t.pref])+
+    row('coins','Số dư khả dụng',d(t.bal))+
+    row('lock','Nguồn tín dụng','Chưa được phép dùng','r',{ic:'r'})+
+    row('hash','Mã tham chiếu',t.id+' · quy tắc '+esc(t.rv),'sm')+
+    note('Bạn có thể nạp thêm tiền và thực hiện lại giao dịch, hoặc thay đổi quy tắc nguồn cho kênh này. Giao dịch bị từ chối không tạo dư nợ.'),
+    cta:{label:'Xem thiết lập nguồn', act:'go:rules'}};
+}
+function txnRow(t){
+  return '<div class="txn" data-act="txn:'+t.id+'"><div class="ico">'+ic(CH[t.ch].i)+'</div><div class="grow"><div class="t1">'+esc(t.m)+'</div><div class="t2">'+t.d+' · '+srcBadge(t)+stBadge(t)+'</div></div><div class="amt mono">'+(t.st==='rj'?'<span style="color:#A49FB4;text-decoration:line-through">':'−')+f(t.a)+(t.st==='rj'?'</span>':'')+'</div></div>';
+}
+function cashbackCalc(n,a){
+  const per = a<200000 ? Math.min(a*0.2,10000) : (a<1000000 ? Math.min(a*0.2,50000) : 50000);
+  const sum = per*n;
+  const cb = Math.min(sum, 200000, 1000000);
+  let capTxt = a<200000 ? '10.000 đồng/giao dịch' : '50.000 đồng/giao dịch';
+  if(per===a*0.2) capTxt = 'Chưa chạm trần giao dịch';
+  if(sum>200000) capTxt = 'Trần danh mục 200.000 đồng/kỳ';
+  return {cb:cb, capTxt:capTxt};
+}
+
+/* ================= actions ================= */
+function act(a, el){
+  const [k, x, y] = a.split(':');
+  switch(k){
+    case 'go': go(x); break;
+    case 'home': home(); break;
+    case 'back': back(); break;
+    case 'edit': S.draft=null; go('ruleEdit',{ch:x}); break;
+    case 'set': S.draft[x]=y; if(x==='primary'&&y==='credit') S.draft.fallback='credit'; if(x==='primary'&&y==='acct'&&S.draft.fallback!=='reject'&&S.draft.fallback!=='credit') S.draft.fallback='reject'; render(); break;
+    case 'ruleConfirm': go('ruleConfirm'); break;
+    case 'saveRule': {
+      const dr=S.draft, r=S.rules[dr.ch];
+      r.primary=dr.primary; r.fallback=dr.primary==='credit'?'credit':dr.fallback; r.v+=1;
+      S.ruleLog.push({ch:dr.ch, v:r.v, text:SRC[r.primary]+(r.primary==='acct'?(r.fallback==='reject'?' · từ chối khi thiếu tiền':' · dự phòng tín dụng'):''), at:'Vừa lưu · áp dụng cho giao dịch mới'});
+      S.draft=null; stack=[{s:'home',p:{}},{s:'rules',p:{}}]; render(); toast('Đã lưu quy tắc phiên bản v'+r.v); break; }
+    case 'posch': S.posCh=x; render(); break;
+    case 'posamt': S.posAmt=parseInt(x); render(); break;
+    case 'doPos': doPos(); break;
+    case 'settle': { const t=S.txns.find(z=>z.id===x); t.st='ok'; render(); toast('Giao dịch đã được quyết toán'); S.inbox.push({t:'Giao dịch '+t.id+' đã ghi nhận', b:'Nguồn thực tế: '+SRC[t.src]+' · '+f(t.a)+' đồng.', at:'Hôm nay'}); break; }
+    case 'txn': go('txn',{id:x}); break;
+    case 'paysel': S.paySel=x; render(); if(x==='other'){ setTimeout(()=>{const i=document.getElementById('payOther'); if(i) i.focus();},30);} break;
+    case 'payReview': {
+      const rem=remaining(), ml=minLeft();
+      const amt = S.paySel==='min'?ml : S.paySel==='full'?rem : (parseInt(String(S.payOther||'').replace(/\D/g,''))||0);
+      S.payAmt=Math.min(amt,rem); go('review'); break; }
+    case 'payConfirm': {
+      if(S.stmt.pendingPay){ go('pending',{id:S.stmt.pendingPay.id, blocked:true}); break; }
+      const id='GD-MH-'+String(S.seq++).padStart(3,'0');
+      const pay={id:id, a:S.payAmt, st:'pd'}; S.payments.push(pay); S.stmt.pendingPay=pay;
+      stack=[{s:'home',p:{}},{s:'stmt',p:{}},{s:'pending',p:{id:id}}]; render();
+      showPush('Đã tiếp nhận lệnh thanh toán', d(pay.a)+' · '+id+' · đang xử lý', 'pending', id); break; }
+    case 'post': {
+      const pay=S.payments.find(z=>z.id===x); pay.st='ok'; S.stmt.paid+=pay.a; S.acct=Math.max(0,S.acct-pay.a); S.stmt.pendingPay=null;
+      S.paySel=null; S.payOther='';
+      S.inbox.push({t:'Thanh toán '+pay.id+' đã hạch toán', b:'Đã ghi nhận '+f(pay.a)+' đồng. Còn lại theo sao kê '+f(remaining())+' đồng.', at:'Hôm nay'});
+      stack=[{s:'home',p:{}},{s:'receipt',p:{id:x}}]; render(); break; }
+    case 'rem': S.remind[x]=y; render(); break;
+    case 'remhide': S.remind.hide=!S.remind.hide; render(); break;
+    case 'saveRemind': S.remind.on=true; S.inbox.push({t:'Đã bật nhắc thanh toán', b:'Nhắc lúc '+S.remind.hour+', trước hạn '+S.remind.when+' ngày. Nhắc lịch không tạo lệnh trích tiền.', at:'Hôm nay'}); back(); toast('Đã lưu tùy chọn nhắc lịch'); break;
+    case 'cb': S.cb.mode=x; if(x==='custom'){S.cb.n=S.cb.n||3;S.cb.a=S.cb.a||300000;} render(); break;
+    case 'nv': S.nv.view=x; render(); break;
+    case 'nvfee': S.nv.fee=!S.nv.fee; render(); break;
+    case 'case': S.caseTxn=x; S.caseReason=null; go('support'); break;
+    case 'casetxn': S.caseTxn=x; render(); break;
+    case 'casers': S.caseReason=x; render(); break;
+    case 'sendCase': {
+      const t=S.caseTxn || (S.txns.slice().reverse()[0]||{}).id;
+      const id='MH-'+String(S.caseSeq++).padStart(3,'0');
+      const rmap={src:'Kiểm tra nguồn tiền đã dùng',pay:'Kiểm tra ghi nhận thanh toán',cb:'Kiểm tra tiền hoàn'};
+      S.cases.push({id:id, txn:t, reason:rmap[S.caseReason]});
+      S.inbox.push({t:'Đã tiếp nhận hồ sơ '+id, b:rmap[S.caseReason]+' cho giao dịch '+t+'.', at:'Hôm nay'});
+      S.caseReason=null; go('caseDone',{id:id}); break; }
+    case 'toast': toast(a.slice(6)); break;
+  }
+}
+function doPos(){
+  const inp=document.getElementById('posAmt'); if(inp){ const v=parseInt(inp.value.replace(/\D/g,'')); if(v>0) S.posAmt=v; }
+  const amt=S.posAmt||800000, ch=S.posCh||'pos', r=S.rules[ch];
+  const id='GD-MH-'+String(S.seq++).padStart(3,'0');
+  const avail = S.limit - creditUsed();
+  let src=null, st='pd';
+  if(r.primary==='credit'){ src = amt<=avail ? 'credit' : null; }
+  else if(amt<=S.acct){ src='acct'; }
+  else if(r.fallback==='credit' && amt<=avail){ src='credit'; }
+  const t={id:id, m:'Cửa hàng minh họa', a:amt, ch:ch, pref:r.primary, src:src||r.primary, st: src?'pd':'rj', rv:({pos:'POS',online:'Trực tuyến',wallet:'Ví'})[ch]+' v'+r.v, inStmt:false, d:'Hôm nay', bal:S.acct};
+  if(src==='acct') S.acct-=amt;
+  S.txns.push(t);
+  stack=[{s:'home',p:{}},{s:'posResult',p:{id:id}}]; render();
+  if(t.st==='rj') showPush('Giao dịch bị từ chối', f(amt)+' đồng · số dư tài khoản không đủ, quy tắc chưa cho dùng tín dụng', 'txn', id);
+  else showPush('Giao dịch được chấp thuận', f(amt)+' đồng · nguồn dự kiến: '+SRC[t.src]+' · đang xử lý', 'txn', id);
+}
+
+/* ================= UI plumbing ================= */
+let pushTimer, toastTimer;
+function showPush(title, body, screen, id){
+  const el=document.getElementById('push');
+  el.innerHTML='<div class="pi">c.</div><div class="grow"><div class="ph"><span>CAKE · NGUYÊN MẪU</span><span>bây giờ</span></div><div class="pb">'+esc(title)+'</div><div class="pc">'+esc(body)+'</div></div>';
+  el.onclick=()=>{ el.classList.remove('show'); if(screen==='txn'){ stack=[{s:'home',p:{}},{s:'txn',p:{id:id}}]; render(); } };
+  requestAnimationFrame(()=>el.classList.add('show'));
+  clearTimeout(pushTimer); pushTimer=setTimeout(()=>el.classList.remove('show'),4200);
+}
+function toast(msg){
+  const el=document.getElementById('toast'); el.textContent=msg; el.classList.add('show');
+  clearTimeout(toastTimer); toastTimer=setTimeout(()=>el.classList.remove('show'),2200);
+}
+function render(){
+  const c=cur(); const def=SCREENS[c.s](c.p);
+  const app=document.getElementById('app');
+  const prevScroll = app.dataset.s===c.s ? (document.querySelector('.sheet')||{}).scrollTop||0 : 0;
+  app.dataset.s=c.s;
+  const hasCta=!!def.cta;
+  app.innerHTML =
+    '<div class="hero"><div class="sun"></div><div class="bub" style="width:180px;height:180px;left:-60px;top:200px"></div><div class="bub" style="width:150px;height:150px;left:210px;top:220px"></div>'+
+      '<div class="hero-top">'+(stack.length>1?'<button class="back" data-act="back" aria-label="Quay lại">'+ic('backarr',18)+'</button>':'')+'<div class="logo">cake<i></i></div>'+
+      '<button class="homebtn" data-act="home" aria-label="Trang chủ">'+ic('home',28)+'</button></div>'+
+      '<div class="eyebrow">CAKE 2IN1 · STANDARD<em>NGUYÊN MẪU</em></div><div class="title">'+def.title+'</div><div class="sub">'+def.sub+'</div></div>'+
+    '<div class="sheet"><div class="sheet-inner'+(hasCta?'':' noncta')+'">'+def.body+'</div></div>'+
+    '<div class="blobs"><i class="b1"></i><i class="b2"></i><i class="b3"></i></div>'+
+    (hasCta?'<div class="ctabar"><button class="btn" data-act="'+def.cta.act+'"'+(def.cta.disabled?' disabled':'')+'>'+def.cta.label+'</button></div>':'');
+  const sh=document.querySelector('.sheet'); if(sh) sh.scrollTop=prevScroll;
+  // inputs
+  const pa=document.getElementById('posAmt');
+  if(pa){ pa.addEventListener('input',()=>{ const v=parseInt(pa.value.replace(/\D/g,''))||0; pa.value=v?f(v):''; S.posAmt=v||S.posAmt; const b=document.querySelector('.ctabar .btn'); if(b&&v) b.textContent='Thanh toán '+d(v); }); }
+  const po=document.getElementById('payOther');
+  if(po){ if(window.__refocus){ po.focus(); const L=po.value.length; po.setSelectionRange(L,L); window.__refocus=false; }
+    po.addEventListener('input',()=>{ S.payOther=po.value; window.__refocus=true; render(); }); }
+  document.querySelectorAll('[data-in]').forEach(r=>r.addEventListener('input',()=>{ if(r.dataset.in==='cbn') S.cb.n=parseInt(r.value); else S.cb.a=parseInt(r.value); render(); }));
+  side();
+}
+function side(){
+  const key=cur().s==='posResult' ? 'posResult' : cur().s;
+  const a=ANN[key]||ANN.home;
+  document.getElementById('annTags').innerHTML=a.tags.map(t=>'<span class="tag '+(t==='P1'?'p1':t==='P2'?'p2':t==='P3'?'p3':(/^Hình|^Mục|^Bảng/.test(t)?'fig':''))+'">'+t+'</span>').join('');
+  document.getElementById('annTitle').textContent=a.t;
+  document.getElementById('annList').innerHTML=a.l.map(x=>'<li>'+esc(x)+'</li>').join('');
+  const r=S.rules.pos;
+  document.getElementById('stateBox').innerHTML=
+    '<span>Tài khoản thanh toán</span><span class="mono">'+f(S.acct)+' đ</span>'+
+    '<span>Dư nợ tín dụng đang dùng</span><span class="mono">'+f(creditUsed())+' đ</span>'+
+    '<span>Còn phải trả theo sao kê</span><span class="mono">'+f(remaining())+' đ</span>'+
+    '<span>Tối thiểu còn phải trả</span><span class="mono">'+f(minLeft())+' đ</span>'+
+    '<span>Quy tắc POS</span><span>v'+r.v+' · '+(r.primary==='credit'?'tín dụng':(r.fallback==='reject'?'từ chối khi thiếu':'dự phòng tín dụng'))+'</span>'+
+    '<span>Lệnh trả đang xử lý</span><span>'+(S.stmt.pendingPay?S.stmt.pendingPay.id:'Không')+'</span>';
+  const fl=document.getElementById('flow');
+  const map={posResult:'pos',txn:'history',review:'pay',pending:'pay',receipt:'pay',remind:'schedule',ruleEdit:'rules',ruleConfirm:'rules',caseDone:'support'};
+  const on=map[cur().s]||cur().s;
+  fl.innerHTML=FLOW.map((x,i)=>'<button data-jump="'+x[0]+'" class="'+(x[0]===on?'on':'')+'"><span class="n">'+(i+1)+'</span>'+x[1]+'</button>').join('');
+}
+document.addEventListener('click',e=>{
+  const j=e.target.closest('[data-jump]'); if(j){ jump(j.dataset.jump); return; }
+  const t=e.target.closest('[data-act]'); if(!t) return;
+  if(t.disabled) return;
+  // capture typed amount before acting
+  const po=document.getElementById('payOther'); if(po && t.dataset.act!=='paysel:other') S.payOther=po.value;
+  act(t.dataset.act, t);
+});
+document.getElementById('reset').addEventListener('click',()=>{ S=seed(); stack=[{s:'home',p:{}}]; render(); toast('Đã đặt lại dữ liệu minh họa'); });
+function fit(){
+  const sc=document.getElementById('scaler');
+  const avail=window.innerHeight-80, w=window.innerWidth;
+  let k=Math.min(1, avail/844); if(w<430) k=Math.min(k,(w-16)/390);
+  k=Math.max(k,0.6);
+  sc.style.transform='scale('+k+')'; sc.style.width='390px';
+  sc.parentElement.style.height=(844*k)+'px'; sc.parentElement.style.width=(390*k)+'px';
+}
+const scr=document.getElementById('screen'); scr.addEventListener('scroll',()=>{ scr.scrollTop=0; scr.scrollLeft=0; });
+window.addEventListener('resize',fit); fit(); render();
+})();
+</script>
+</body>
+</html>
